@@ -9,7 +9,7 @@ Quy trình này ghi lại cách dân làm YouTube vẫn tự làm tay trên voic
 
 ## Cần có
 
-- Connector MCP của MMTAI.APP đã kết nối (hướng dẫn: https://voice.mmtai.app/ket-noi-ai.html), tài khoản gói Pro.
+- Connector MCP của MMTAI.APP đã kết nối (hướng dẫn: https://voice.mmtai.app/ket-noi-ai.html).
 - Kịch bản (người dùng dán vào, hoặc file đính kèm).
 
 ## Các bước
