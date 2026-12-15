@@ -142,6 +142,12 @@
   .nap-h{font-size:20px;font-weight:800;margin:0 0 4px}
   .nap-sub{color:var(--muted);font-size:14px;margin:0 0 18px}
   .nap-packs{display:grid;gap:12px}
+  .nap-card{margin-top:14px;border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;background:#f5f8ff}
+  .nap-card .nc-h{font-weight:600;font-size:14px;margin-bottom:8px}.nap-card .nc-h small{color:var(--muted);font-weight:400;margin-left:4px}
+  .nap-card .nc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .nc-btn{border:0;border-radius:10px;padding:10px 12px;background:#2563eb;color:#fff;font-size:14px;cursor:pointer}
+  .nc-btn:hover{background:#1d4ed8}.nc-btn[disabled]{opacity:.6;cursor:wait}
+  .nc-msg{font-size:13px;color:#b91c1c;margin-top:6px}
   .nap-pack{position:relative;text-align:left;border:1.5px solid var(--line2);background:var(--field);
     border-radius:15px;padding:16px 18px;cursor:pointer;font-family:inherit;transition:.15s}
   .nap-pack:hover{border-color:var(--ink);background:#fff}
@@ -737,6 +743,14 @@
           <div class="np-cr" data-i18n="np.proCr">3.800.000 ký tự · ~63 giờ audio</div>
         </button>
       </div>
+      <div class="nap-card">
+        <div class="nc-h"><span data-ui>🌍 Thanh toán bằng thẻ quốc tế</span> <small>Visa · Mastercard · Amex · JCB</small></div>
+        <div class="nc-row">
+          <button class="nc-btn" onclick="payCard('basic',this)"><span data-ui>Cơ bản</span> · <b>$4.99</b></button>
+          <button class="nc-btn" onclick="payCard('pro',this)">Pro · <b>$12.99</b></button>
+        </div>
+        <div class="nc-msg" id="ncMsg"></div>
+      </div>
     </div>
     <div id="napStep2" style="display:none">
       <h2 class="nap-h" data-i18n="np.h2">📲 Quét mã để chuyển khoản</h2>
@@ -1119,6 +1133,31 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
   function isRateLimited(r, d){ return !!(r && (r.status===429 || (d && d.rate_limited))); }
   function rateText(d){ return '\ud83d\udea6 ' + ((d && d.error) || t('Bạn tạo hơi nhanh — nghỉ chút rồi thử lại nhé.')); }
 
+
+  // ====== THẺ QUỐC TẾ (Dodo Payments, USD) ======
+  async function payCard(pack, btn){
+    if(!sb){ alert(t('Vui lòng đăng nhập.')); return; }
+    var m = el('ncMsg'); m.textContent='';
+    var s = await sb.auth.getSession();
+    if(!s.data.session){ alert(t('Vui lòng đăng nhập.')); return; }
+    btn.disabled = true;
+    try{
+      var r = await fetch(SUPABASE_URL + '/functions/v1/dodo/checkout', { method:'POST',
+        headers:{ 'Authorization':'Bearer '+s.data.session.access_token, 'apikey':SUPABASE_ANON_KEY, 'Content-Type':'application/json' },
+        body: JSON.stringify({ pack: pack }) });
+      var d = await r.json().catch(function(){ return {}; });
+      if(d.checkout_url){ location.href = d.checkout_url; return; }
+      m.textContent = d.error || ('Error ' + r.status);
+    }catch(e){ m.textContent = String(e); }
+    btn.disabled = false;
+  }
+  (function(){
+    var q = new URLSearchParams(location.search);
+    if(q.get('paid') && q.get('status')==='succeeded'){
+      setTimeout(function(){ alert(window.uiT ? uiT('✅ Thanh toán thành công! Ký tự sẽ được cộng vào tài khoản trong giây lát.') : '✅'); }, 800);
+      history.replaceState(null,'',location.pathname+location.hash);
+    }
+  })();
   // ====== NẠP TIỀN (Phase 4) ======
   var napPoll = null, napCode = null;
   function openNap(){
