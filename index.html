@@ -146,6 +146,9 @@
   .fgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
   @media(max-width:760px){.fgrid{grid-template-columns:1fr}}
   .feat{background:var(--card); padding:30px 26px}
+  @media(max-width:1100px){.fgrid{grid-template-columns:repeat(2,1fr)!important}}
+  @media(max-width:640px){.fgrid{grid-template-columns:1fr!important}}
+  .feat{padding:24px 22px!important}
   .feat .ic{font-size:22px; margin-bottom:12px; display:block}
   .feat h3{font-size:18px; margin-bottom:7px} .feat p{color:var(--muted); font-size:15px}
 
@@ -179,8 +182,76 @@
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
 
-<nav><div class="wrap nav-in">
-  <div class="brand"><span class="mk">🎙️</span> <span>MMTAI<span style="margin-left:0;color:var(--muted);font-weight:700">.APP</span></span></div>
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* trang chủ kiểu mới */
+  .mainc .wrap{max-width:1080px}
+  .hero{padding:46px 0 10px!important;text-align:center;background:transparent!important}
+  .hero h1{font-size:clamp(32px,4.6vw,52px)!important;letter-spacing:-.03em;line-height:1.08;max-width:820px}
+  .hero .sub{font-size:17px;color:var(--t-sub);max-width:680px;margin-left:auto;margin-right:auto}
+  section{padding:54px 0!important;background:transparent!important}
+  .btn-dark{background:var(--t-acc)!important;color:#fff!important;border-radius:999px!important;box-shadow:0 10px 24px -12px rgba(37,99,235,.8)}
+  .btn-dark:hover{background:var(--t-acc2)!important}
+  .btn-out{background:#fff!important;border-radius:999px!important;border:1px solid var(--t-bd2)!important}
+  .demo{background:var(--t-card)!important;border:1px solid var(--t-bd)!important;border-radius:24px!important;box-shadow:var(--t-shadow)!important;padding:10px!important;max-width:860px!important}
+  .demo-in{background:var(--t-cream)!important;border:1px solid var(--t-bd)!important;border-radius:20px!important}
+  .demo textarea{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px!important;min-height:110px}
+  .vpill{border-radius:999px!important}
+  .vpill.on{background:var(--t-ink)!important;color:#fff!important;border-color:var(--t-ink)!important}
+  .play{background:var(--t-acc)!important;border-radius:16px!important;color:#fff!important}
+  .eyebrow{color:var(--t-acc)!important;font-family:"JetBrains Mono",monospace;letter-spacing:.14em!important}
+  .sec-head h2{letter-spacing:-.025em}
+  .fgrid{grid-template-columns:repeat(4,1fr)!important;gap:14px!important;background:transparent!important;border:0!important;overflow:visible!important}
+  .feat{background:var(--t-card)!important;border:1px solid var(--t-bd)!important;border-radius:24px!important;box-shadow:var(--t-shadow)}
+  @media(max-width:1100px){.fgrid{grid-template-columns:repeat(2,1fr)!important}}
+  @media(max-width:640px){.fgrid{grid-template-columns:1fr!important}}
+  .feat{padding:24px 22px!important}
+  .feat .ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--t-acc-soft);font-size:21px}
+  .plan{background:var(--t-card)!important;border:1px solid var(--t-bd)!important;border-radius:24px!important;box-shadow:var(--t-shadow)}
+  .plan.hot{color:#fff;border:0!important;background:radial-gradient(120% 80% at 90% 0%,rgba(96,165,250,.5),transparent 55%),radial-gradient(90% 60% at 0% 100%,rgba(37,99,235,.45),transparent 60%),#0D1B33!important}
+  .plan.hot .quota,.plan.hot ul,.plan.hot .amt small{color:#C9D5EE!important}
+  .plan.hot .badge{background:#fff!important;color:var(--t-acc)!important}
+  .plan.hot .btn-dark{background:#fff!important;color:var(--t-ink)!important}
+  .plan li::before{color:var(--t-acc)!important}
+  .plan .amt{font-weight:600!important}
+  .final{border-radius:28px!important;background:radial-gradient(120% 90% at 85% 0%,rgba(96,165,250,.55),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(37,99,235,.45),transparent 60%),#0D1B33!important}
+  .final .btn-dark{background:#fff!important;color:var(--t-ink)!important}
+  .lp,.vipp-facts span{border-radius:999px!important}
+  footer{background:transparent!important}
+  .logos .row span{border-radius:999px}
+</style>
+<div class="app" id="app">
+<aside class="sb">
+  <a class="sb-brand" href="index.html"><span class="sb-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><b>MMTAI.APP</b><small>GIỌNG ĐỌC · NHẠC · SFX</small></span></a>
+  <nav class="sb-nav">
+    <a class="sb-it on" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg><span>Trang chủ</span></a>
+    <div class="sb-grp">
+      <button class="sb-it" onclick="this.parentNode.classList.toggle('closed')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/></svg><span>Công cụ giọng nói</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="sb-sub">
+        <a class="sb-it" href="tai-khoan.html#audio"><span>Văn bản thành giọng nói</span></a>
+        <a class="sb-it" href="tai-khoan.html#clone"><span>Nhân bản giọng nói</span></a>
+        <a class="sb-it" href="tai-khoan.html#batch"><span>Tạo hàng loạt</span></a>
+      </div>
+    </div>
+    <a class="sb-it" href="tai-khoan.html#music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Âm nhạc</span><span class="sb-new">MỚI</span></a>
+    <a class="sb-it" href="tai-khoan.html#sfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Hiệu ứng âm thanh</span><span class="sb-new">MỚI</span></a>
+    <a class="sb-it" href="tai-khoan.html#price"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Bảng giá</span></a>
+    <a class="sb-it" href="affiliate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Tiếp thị liên kết</span></a>
+    <a class="sb-it" href="api.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>API</span></a>
+  </nav>
+  <div class="sb-foot">
+    <a class="sb-buy sb-login" href="tai-khoan.html?dang-nhap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg><span data-i18n="nav.login">Đăng nhập</span></a>
+  </div>
+</aside>
+<div class="sb-mask" onclick="sbToggle()"></div>
+<div class="mainc">
+<header class="tb">
+  <button class="tb-ic" onclick="sbToggle()" aria-label="Ẩn/hiện menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  <span class="tb-who">KHÁCH</span>
+  <a class="tb-tag" href="#giongnoi" data-i18n="nav.voices">Giọng nói</a>
+  <a class="tb-tag" href="#tinhnang" data-i18n="nav.features">Tính năng</a>
+  <a class="tb-tag" href="#gia" data-i18n="nav.pricing">Bảng giá</a>
+  <div class="tb-r">
   <div class="langsw" id="langsw">
     <button class="langsw-btn" id="langswBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ / Select language">
       <span class="langsw-globe">🌐</span><span class="langsw-cur" id="langswCur">Tiếng Việt</span><span class="langsw-chev">▾</span>
@@ -192,11 +263,12 @@
       <button class="langsw-item" type="button" role="menuitem" data-lang="ko"><span class="langsw-flag">🇰🇷</span><span class="langsw-name">한국어</span><span class="langsw-check">✓</span></button>
     </div>
   </div>
-  <div class="nav-links"><a href="#giongnoi" data-i18n="nav.voices">Giọng nói</a><a href="#tinhnang" data-i18n="nav.features">Tính năng</a><a href="#gia" data-i18n="nav.pricing">Bảng giá</a><a href="affiliate.html" data-i18n="nav.affiliate">Affiliate</a></div>
-  <div class="nav-cta"><a href="tai-khoan.html" class="btn btn-out btn-sm ghost" data-i18n="nav.login">Đăng nhập</a><a href="tai-khoan.html" class="btn btn-dark btn-sm" data-i18n="nav.start">Bắt đầu miễn phí</a></div>
-</div></nav>
+  <a href="tai-khoan.html" class="sb-buy" data-i18n="nav.start">Bắt đầu miễn phí</a>
+  <span class="tb-soc"><a href="https://www.facebook.com/tan.seven.833631/" target="_blank" rel="noopener" style="background:#1877F2" title="Facebook">f</a><a href="https://zalo.me/g/gqjcnwu1hfmqa1zk6iat" target="_blank" rel="noopener" style="background:#0068FF" title="Zalo">Z</a></span>
+  </div>
+</header>
 
-<header><div class="wrap">
+<section class="hero"><div class="wrap">
   <h1 data-i18n="hero.h1">Giọng đọc AI cho video — mua một lần, dùng mãi</h1>
   <p class="sub" data-i18n="hero.sub">Gần 1.500 giọng nam nữ, giọng Việt Bắc – Nam tự nhiên, đọc được 18 ngôn ngữ. Dán kịch bản, vài giây có file lồng tiếng kèm phụ đề. Ký tự mua một lần dùng vĩnh viễn — không phí tháng, không lo hết hạn.</p>
   <div class="hero-cta">
@@ -229,7 +301,7 @@
   <div class="logos"><p data-i18n="logos.for">Dành cho dân làm nội dung</p>
     <div class="row"><span>▶ YouTube</span><span>🎧 Podcast</span><span data-i18n="logos.audiobook">📕 Sách nói</span><span data-i18n="logos.dub">🎬 Lồng tiếng</span><span>📱 TikTok</span></div>
   </div>
-</div></header>
+</div></section>
 
 <section id="giongnoi" style="background:var(--bg2)">
   <div class="wrap">
@@ -253,6 +325,8 @@
       <div class="feat"><span class="ic">📝</span><h3 data-i18n="feat.srt.h3">Phụ đề SRT</h3><p data-i18n="feat.srt.p">Có luôn file .SRT — kéo thẳng vào video, khỏi làm tay.</p></div>
       <div class="feat"><span class="ic">⚡</span><h3 data-i18n="feat.fast.h3">Nhanh tức thì</h3><p data-i18n="feat.fast.p">Chạy trên GPU — vài giây có ngay giọng, không chờ.</p></div>
       <div class="feat"><span class="ic">🎬</span><h3 data-i18n="feat.topic.h3">Hợp mọi chủ đề</h3><p data-i18n="feat.topic.p">Tin tức, kinh thánh, kể chuyện, sách nói, thiếu nhi… chỉnh giọng <b style="color:var(--ink2)">vui – buồn – trầm ấm</b> hợp từng video.</p></div>
+      <div class="feat"><span class="ic">🎼</span><h3>Âm nhạc AI <span class="sb-new">MỚI</span></h3><p>Gõ vài chữ mô tả, AI soạn nhạc nền 10 giây tới 4 phút, có lời hoặc không lời — hết lo bản quyền nhạc.</p><a href="tai-khoan.html#music" style="color:var(--t-acc);font-weight:600;font-size:14px;text-decoration:none">Thử tạo nhạc →</a></div>
+      <div class="feat"><span class="ic">💥</span><h3>Hiệu ứng âm thanh <span class="sb-new">MỚI</span></h3><p>Tiếng cửa kẽo kẹt, sấm, bước chân, whoosh chuyển cảnh… tạo đúng tiếng bạn cần trong vài giây.</p><a href="tai-khoan.html#sfx" style="color:var(--t-acc);font-weight:600;font-size:14px;text-decoration:none">Thử tạo SFX →</a></div>
     </div>
   </div>
 </section>
@@ -268,11 +342,11 @@
       <div class="plan hot reveal"><span class="badge" data-i18n="plan.popular">PHỔ BIẾN</span><span class="nm" data-i18n="plan.basic.nm">Cơ bản</span><span class="amt" data-i18n="plan.basic.amt">99.000<small>đ</small></span>
         <span class="quota" data-i18n="plan.basic.quota">1.100.000 ký tự · vĩnh viễn (~18 giờ audio)</span>
         <ul><li data-i18n="plan.basic.li1">Full tính năng</li><li data-i18n="plan.basic.li2">Clone giọng</li><li data-i18n="plan.basic.li3">Xuất phụ đề SRT</li></ul>
-        <a href="tai-khoan.html" class="btn btn-dark" data-i18n="plan.subscribe">Mua ngay</a></div>
+        <a href="tai-khoan.html#price" class="btn btn-dark" data-i18n="plan.subscribe">Mua ngay</a></div>
       <div class="plan reveal"><span class="nm" data-i18n="plan.pro.nm">Pro</span><span class="amt" data-i18n="plan.pro.amt">299.000<small>đ</small></span>
         <span class="quota" data-i18n="plan.pro.quota">3.800.000 ký tự · vĩnh viễn (~63 giờ audio)</span>
         <ul><li data-i18n="plan.pro.li1">Tất cả gói Cơ bản</li><li data-i18n="plan.pro.li2">Tạo hàng loạt</li><li data-i18n="plan.pro.li3">Ưu tiên tốc độ</li><li data-i18n="plan.pro.li4">Mua thêm ký tự bất kỳ lúc nào</li></ul>
-        <a href="tai-khoan.html" class="btn btn-out" data-i18n="plan.subscribe">Mua ngay</a></div>
+        <a href="tai-khoan.html#price" class="btn btn-out" data-i18n="plan.subscribe">Mua ngay</a></div>
     </div>
     <p class="muted" style="text-align:center;margin-top:30px;font-size:14px" data-i18n="pricing.note">Tất cả gói chạy ngay trên trình duyệt — không cần cài đặt, không cần card. Cần nhiều hơn? <a href="#" style="color:var(--ink);font-weight:600;text-decoration:underline">Liên hệ MMTAI.APP</a> để có gói riêng.</p>
   </div>
@@ -296,8 +370,11 @@
     ⚠️ <b>Về tính năng Clone giọng:</b> bạn chỉ được clone <b>giọng của mình</b> hoặc giọng <b>bạn có quyền sử dụng</b>. Không dùng để mạo danh, lừa đảo hay mục đích trái pháp luật. Người dùng tự chịu trách nhiệm về giọng mình clone.
   </p>
 </div></footer>
+</div></div>
 
 <script>
+  function sbToggle(){ var a=document.querySelector(".app"); if(innerWidth<=900) a.classList.toggle("sb-open"); else a.classList.toggle("sb-off"); }
+
 /* voice-card descriptors: Vietnamese source text is the key */
 var TS_LANG="vi"; try{ var _s=localStorage.getItem("ts_lang"); if(/^(vi|en|hi|ko)$/.test(_s)) TS_LANG=_s; }catch(e){}
 var TSV_TR={"en":{"Tiếng Việt · Nam Bắc":"Vietnamese · Male, Northern","Tiếng Việt · Nữ":"Vietnamese · Female","English · Nam · Deep":"English · Male · Deep","English · Nữ · Warm":"English · Female · Warm","Français · Nữ":"French · Female","Español · Nữ":"Spanish · Female","Português · Nữ":"Portuguese · Female","Italiano · Nữ":"Italian · Female","Hindi · Nữ":"Hindi · Female","中文 · Nữ":"Chinese · Female"},"hi":{"Tiếng Việt · Nam Bắc":"वियतनामी · पुरुष, उत्तरी","Tiếng Việt · Nữ":"वियतनामी · महिला","English · Nam · Deep":"अंग्रेज़ी · पुरुष · गहरी","English · Nữ · Warm":"अंग्रेज़ी · महिला · आत्मीय","Français · Nữ":"फ़्रेंच · महिला","Español · Nữ":"स्पेनिश · महिला","Português · Nữ":"पुर्तगाली · महिला","Italiano · Nữ":"इतालवी · महिला","Hindi · Nữ":"हिंदी · महिला","中文 · Nữ":"चीनी · महिला"},"ko":{"Tiếng Việt · Nam Bắc":"베트남어 · 남성, 북부","Tiếng Việt · Nữ":"베트남어 · 여성","English · Nam · Deep":"영어 · 남성 · 저음","English · Nữ · Warm":"영어 · 여성 · 따뜻한","Français · Nữ":"프랑스어 · 여성","Español · Nữ":"스페인어 · 여성","Português · Nữ":"포르투갈어 · 여성","Italiano · Nữ":"이탈리아어 · 여성","Hindi · Nữ":"힌디어 · 여성","中文 · Nữ":"중국어 · 여성"}};

@@ -312,10 +312,44 @@
   .tool-btn:hover{border-color:var(--gold);color:var(--gold)}
   .tool-hint{font-size:12px;color:var(--muted);flex:1;min-width:180px}
 </style>
+<link rel="stylesheet" href="ui.css">
 
-<nav><div class="nav-in">
-  <a class="brand" href="index.html"><span class="mk">🎙️</span> <span>MMTAI<span style="margin-left:0">.APP</span></span></a>
-  <div style="display:flex;align-items:center;gap:10px">
+<div class="app" id="app">
+<aside class="sb">
+  <a class="sb-brand" href="index.html"><span class="sb-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><b>MMTAI.APP</b><small>GIỌNG ĐỌC · NHẠC · SFX</small></span></a>
+  <nav class="sb-nav">
+    <div class="sb-grp" id="grpVoice">
+      <button class="sb-it" onclick="this.parentNode.classList.toggle('closed')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/></svg><span data-i18n="sb.voice">Công cụ giọng nói</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="sb-sub">
+        <button class="sb-it on" id="navAudio" onclick="showView('audio')"><span data-i18n="sb.tts">Văn bản thành giọng nói</span></button>
+        <button class="sb-it" id="navClone" onclick="showView('clone')"><span data-i18n="sb.clone">Nhân bản giọng nói</span></button>
+        <button class="sb-it" id="navBatch" onclick="showView('batch')"><span data-i18n="sb.batch">Tạo hàng loạt</span></button>
+      </div>
+    </div>
+    <button class="sb-it" id="navMusic" onclick="showView('music')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span data-i18n="sb.music">Âm nhạc</span><span class="sb-new">MỚI</span></button>
+    <button class="sb-it" id="navSfx" onclick="showView('sfx')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span data-i18n="sb.sfx">Hiệu ứng âm thanh</span><span class="sb-new">MỚI</span></button>
+    <button class="sb-it" id="navPrice" onclick="showView('price')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span data-i18n="sb.price">Bảng giá</span></button>
+    <button class="sb-it" id="navAffiliate" onclick="showView('affiliate')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span data-i18n="sb.aff">Tiếp thị liên kết</span></button>
+    <a class="sb-it" href="api.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>API</span></a>
+    <button class="sb-it" id="navAccount" onclick="showView('account')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="sb.acc">Tài khoản</span></button>
+  </nav>
+  <div class="sb-foot" id="sbUser" style="display:none">
+    <span class="sb-ava" id="sbAva">M</span>
+    <span class="sb-cr"><b id="creditMini">—</b><small data-i18n="sb.chars">ký tự</small></span>
+    <button class="sb-buy" onclick="showView('price')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg><span data-i18n="sb.buy">Mua</span></button>
+  </div>
+  <div class="sb-foot" id="sbGuest">
+    <button class="sb-buy sb-login" onclick="openAuth()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg><span data-i18n="sb.login">Đăng nhập</span></button>
+  </div>
+</aside>
+<div class="sb-mask" onclick="sbToggle()"></div>
+<div class="mainc">
+<header class="tb">
+  <button class="tb-ic" onclick="sbToggle()" aria-label="Ẩn/hiện menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  <span class="tb-who" id="tbWho">KHÁCH</span>
+  <a class="tb-tag" href="index.html" data-i18n="sb.home">Trang chủ</a>
+  <a class="tb-tag" href="#" onclick="showView('price');return false" data-i18n="sb.price">Bảng giá</a>
+  <div class="tb-r">
   <div class="langsw" id="langsw">
     <button class="langsw-btn" id="langswBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ / Select language">
       <span class="langsw-globe">🌐</span><span class="langsw-cur" id="langswCur">Tiếng Việt</span><span class="langsw-chev">▾</span>
@@ -328,13 +362,16 @@
     </div>
   </div>
   <button class="logout" id="logoutBtn" style="display:none" onclick="doLogout()" data-i18n="nav.logout">Đăng xuất</button>
+  <span class="tb-soc"><a href="https://www.facebook.com/tan.seven.833631/" target="_blank" rel="noopener" style="background:#1877F2" title="Facebook">f</a><a href="https://zalo.me/g/gqjcnwu1hfmqa1zk6iat" target="_blank" rel="noopener" style="background:#0068FF" title="Zalo">Z</a></span>
   </div>
-</div></nav>
+</header>
 
 <div class="wrap">
 
   <!-- ====== CHƯA ĐĂNG NHẬP: form đăng nhập / đăng ký ====== -->
-  <div class="auth" id="authBox">
+  <div id="authOv" class="nap-overlay" onclick="if(event.target===this)closeAuth()">
+  <div class="auth" id="authBox" style="position:relative">
+    <button class="nap-x" onclick="closeAuth()">✕</button>
     <div class="tabs">
       <button id="tabLogin" class="on" onclick="switchTab('login')" data-i18n="auth.tabLogin">Đăng nhập</button>
       <button id="tabReg" onclick="switchTab('reg')" data-i18n="auth.tabReg">Đăng ký</button>
@@ -365,6 +402,7 @@
 
     <div class="msg" id="authMsg"></div>
   </div>
+  </div>
 
   <!-- ====== ĐẶT LẠI MẬT KHẨU (mở từ link trong email) ====== -->
   <div class="auth" id="resetBox" style="display:none">
@@ -378,15 +416,7 @@
 
   <!-- ====== ĐÃ ĐĂNG NHẬP: dashboard ====== -->
   <div class="dash" id="dashBox">
-    <div class="dash-nav">
-      <button id="navAudio" class="on" onclick="showView('audio')" data-i18n="nav.tts">🎙️ Văn bản thành giọng nói</button>
-      <button id="navClone" onclick="showView('clone')" data-i18n="nav.clone">🧬 Nhân bản giọng nói</button>
-      <button id="navBatch" onclick="showView('batch')" data-i18n="nav.batch">📚 Tạo hàng loạt</button>
-      <button id="navSound" onclick="showView('sound')">🎵 Nhạc &amp; SFX</button>
-      <button id="navAffiliate" onclick="showView('affiliate')" data-i18n="nav.aff">🤝 Affiliate</button>
-      <button id="navAccount" onclick="showView('account')" data-i18n="nav.acc">👤 Tài khoản</button>
-      <span class="dash-credit">💎 <b id="creditMini">—</b> <span data-i18n="unit.chars">ký tự</span></span>
-    </div>
+
 
     <!-- ===== TAB: TẠO GIỌNG ===== -->
     <div id="audioView">
@@ -541,24 +571,72 @@
       </div>
     </div>
 
-    <!-- ===== TAB: NHẠC & SFX (máy RunPod riêng) ===== -->
+    <!-- ===== TAB: ÂM NHẠC / HIỆU ỨNG ÂM THANH (máy RunPod riêng) ===== -->
     <div id="soundView" style="display:none">
       <div class="box">
-        <div class="k">🎵 Tạo nhạc nền &amp; tiếng động (SFX)</div>
-        <p class="desc" style="margin-top:6px">Gõ mô tả (tiếng Anh cho kết quả tốt nhất), chọn độ dài, bấm Tạo. Lần đầu có thể chờ vài phút vì máy đang khởi động. Lỗi thì tự hoàn ký tự.</p>
-        <div style="display:flex;gap:8px;margin:12px 0">
-          <button class="btn" id="sdKindSfx" style="margin:0;width:auto;padding:9px 18px" onclick="sdKind('sfx')">💥 Tiếng động (SFX)</button>
-          <button class="btn" id="sdKindMusic" style="margin:0;width:auto;padding:9px 18px;background:#fff;color:var(--ink);border:1px solid var(--line, #ddd)" onclick="sdKind('music')">🎼 Nhạc nền</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div class="k" id="sdTitle" style="font-size:19px">Hiệu ứng âm thanh</div>
+          <span class="seg"><button id="sdKindSfx" onclick="sdKind('sfx')">SFX</button><button id="sdKindMusic" onclick="sdKind('music')">Nhạc</button></span>
         </div>
-        <textarea id="sdText" maxlength="512" style="min-height:90px" placeholder="A heavy wooden door creaks open slowly, then slams shut."></textarea>
-        <label style="margin-top:14px">⏱️ Độ dài: <b id="sdSecVal" style="color:var(--gold)">5 giây</b> · Phí: <b id="sdCost" style="color:var(--gold)">—</b></label>
+        <p class="desc" id="sdDesc" style="margin:6px 0 0;color:var(--muted);font-size:13.5px"></p>
+        <div style="position:relative">
+          <textarea id="sdText" maxlength="512" style="min-height:130px" oninput="el('sdLen').textContent=this.value.length+'/'+this.maxLength"></textarea>
+          <span id="sdLen" class="mono" style="position:absolute;right:16px;bottom:12px;font-size:11.5px;color:var(--muted)">0/512</span>
+        </div>
+        <div class="chips" id="sdSug" style="margin-top:12px"></div>
+        <div class="row-set"><span>Thời lượng</span><b id="sdSecVal" class="mono" style="font-size:13px">5 giây</b></div>
         <input type="range" id="sdSec" min="1" max="30" step="1" value="5" oninput="sdUpd()">
-        <label id="sdInstrWrap" style="display:none;margin-top:10px;font-weight:500"><input type="checkbox" id="sdInstr" checked style="width:auto;margin-right:6px">Không lời (chỉ nhạc, không giọng hát)</label>
-        <div style="margin-top:16px"><button class="btn" id="sdBtn" style="margin:0;width:auto;padding:12px 26px" onclick="doSound()">✨ Tạo</button></div>
-        <div class="msg" id="sdMsg"></div>
-        <div id="sdResult" style="display:none;margin-top:14px">
-          <audio id="sdAudio" controls style="width:100%"></audio>
-          <a class="act" id="sdDl" download="am-thanh.mp3" style="display:inline-block;margin-top:8px">⬇️ Tải MP3</a>
+        <div class="rng-lbl"><span id="sdMinL">1 giây</span><span id="sdMaxL">30 giây</span></div>
+        <div class="row-set" id="sdInstrWrap" style="display:none"><span>Không lời <small style="color:var(--muted);font-weight:400">(chỉ nhạc, không giọng hát)</small></span>
+          <label class="sw"><input type="checkbox" id="sdInstr" checked><i></i></label></div>
+        <div class="tool-foot">
+          <span style="font-size:13px;color:var(--muted)">Phí: <b id="sdCost" class="mono" style="color:var(--ink)">—</b></span>
+          <span class="cnt" id="sdHave"></span>
+          <button class="btn" id="sdBtn" style="margin:0;width:auto;padding:12px 26px" onclick="doSound()">✨ Tạo</button>
+        </div>
+      </div>
+      <div class="msg" id="sdMsg"></div>
+      <div class="box" id="sdResult" style="display:none;margin-top:16px">
+        <audio id="sdAudio" controls style="width:100%"></audio>
+        <a class="act" id="sdDl" download="am-thanh.mp3" style="display:inline-block;margin-top:10px">⬇️ Tải MP3</a>
+      </div>
+      <div class="box" style="margin-top:16px;padding:18px 22px!important">
+        <div class="empty-t" style="padding:6px">Lần đầu bấm có thể chờ vài phút vì máy đang khởi động. Lỗi thì hệ thống tự hoàn ký tự.</div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: BẢNG GIÁ ===== -->
+    <div id="priceView" style="display:none">
+      <div class="price-wrap">
+        <div class="box">
+          <div class="promo">
+            <span class="tg">MUA 1 LẦN</span>
+            <h3>Ký tự dùng vĩnh viễn</h3>
+            <p>Không phí tháng, không hết hạn. Một ví ký tự dùng chung cho giọng đọc, nhân bản giọng, âm nhạc và hiệu ứng âm thanh.</p>
+            <div class="facts"><div><b>1.490</b><small>GIỌNG</small></div><div><b>18</b><small>NGÔN NGỮ</small></div><div><b>0đ</b><small>PHÍ THÁNG</small></div></div>
+          </div>
+          <div class="pk-sel"><button id="pkB" onclick="pkPick('basic')">Cơ bản</button><button id="pkP" class="on" onclick="pkPick('pro')">Pro · lợi nhất</button></div>
+          <div class="pk-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><b id="pkChars" class="mono">3.800.000</b> ký tự <span class="pk-tag" id="pkTag">Rẻ hơn 12%</span></div>
+          <ul class="pk-est" id="pkEst"></ul>
+          <div class="pk-line" style="font-size:15px;margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Nhân bản giọng · Phụ đề SRT · API</span></div>
+          <div class="pk-price"><b id="pkPrice">299.000 ₫</b><small id="pkPer">≈ 79 ₫ / 1.000 ký tự</small></div>
+          <div class="pk-pay">
+            <button class="p1" onclick="buyPack()">Chuyển khoản / Quét mã QR</button>
+          </div>
+          <div class="pk-help">Ký tự tự cộng sau 1–2 phút khi nhận tiền · Cần gói riêng? <a href="https://zalo.me/g/gqjcnwu1hfmqa1zk6iat" target="_blank" rel="noopener">Nhắn Zalo</a></div>
+        </div>
+        <div class="box">
+          <div class="k" style="display:flex;align-items:center;gap:8px">⚡ Tín dụng của bạn</div>
+          <div class="bal" style="margin-top:14px"><small>Tổng ký tự</small><b id="creditBig">—</b></div>
+          <table class="cmp">
+            <tr><th>Mỗi gói đổi được</th><th>Cơ bản · 99.000 ₫</th><th>Pro · 299.000 ₫</th></tr>
+            <tr><td>Ký tự</td><td><b>1.100.000</b></td><td><b>3.800.000</b></td></tr>
+            <tr><td>Giọng đọc</td><td>≈ 18 giờ</td><td>≈ 63 giờ</td></tr>
+            <tr><td>Hiệu ứng âm thanh (5 giây)</td><td>≈ 220 cái</td><td>≈ 760 cái</td></tr>
+            <tr><td>Bản nhạc (1 phút)</td><td>≈ 45 bản</td><td>≈ 158 bản</td></tr>
+            <tr><td>Hạn dùng</td><td>Vĩnh viễn</td><td>Vĩnh viễn</td></tr>
+          </table>
+          <p style="color:var(--muted);font-size:12.5px;margin:14px 0 0">Cách tính: giọng đọc 1 ký tự chữ = 1 ký tự · hiệu ứng âm thanh 1.000 ký tự/giây · nhạc 400 ký tự/giây. Đăng ký mới được tặng 2.000 ký tự dùng thử.</p>
         </div>
       </div>
     </div>
@@ -636,6 +714,7 @@
     (lấy từ project Supabase) vào đầu file là chạy được đăng ký/đăng nhập thật.
   </div>
 </div>
+</div></div>
 
 <div id="napOverlay" class="nap-overlay" onclick="if(event.target===this)closeNap()">
   <div class="nap-box">
@@ -747,20 +826,59 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
     el('authMsg').className='msg';
   }
   function showView(v){
-    var views = { audio:'audioView', clone:'cloneView', batch:'batchView', sound:'soundView', affiliate:'affiliateView', account:'accountView' };
-    var navs  = { audio:'navAudio',  clone:'navClone',  batch:'navBatch',  sound:'navSound',  affiliate:'navAffiliate',  account:'navAccount'  };
-    if(v==='sound') sdLoad();
+    if(GUEST && GUEST_KHOA[v]){ openAuth(); return; }
+    var kind = (v==='music'||v==='sfx') ? v : null;
+    if(v==='sound') kind = SD.kind;
+    var views = { audio:'audioView', clone:'cloneView', batch:'batchView', music:'soundView', sfx:'soundView', price:'priceView', affiliate:'affiliateView', account:'accountView' };
+    var navs  = { audio:'navAudio',  clone:'navClone',  batch:'navBatch',  music:'navMusic', sfx:'navSfx', price:'navPrice', affiliate:'navAffiliate',  account:'navAccount'  };
+    if(kind){ v = kind; sdKind(kind); sdLoad(); }
+    if(v==='price') pkPick(PK.cur);
+    try{ history.replaceState(null,'','#'+v); }catch(e){}
+    document.querySelector('.app') && document.querySelector('.app').classList.remove('sb-open');
+    window.scrollTo(0,0);
     if(v==='audio') updateVoiceBtn();
     if(v==='clone'||v==='batch') loadMyVoices();
+    var hien = views[v];
     for(var k in views){
-      if(el(views[k])) el(views[k]).style.display = (k===v) ? 'block' : 'none';
+      if(el(views[k])) el(views[k]).style.display = (views[k]===hien) ? 'block' : 'none';
       if(el(navs[k]))  el(navs[k]).classList.toggle('on', k===v);
     }
   }
+  // ---- giao diện mới: menu, khách, bảng giá ----
+  var GUEST = true;
+  var GUEST_KHOA = { clone:1, batch:1, affiliate:1, account:1 };
+  function sbToggle(){ var a=document.querySelector('.app'); if(innerWidth<=900) a.classList.toggle('sb-open'); else a.classList.toggle('sb-off'); }
+  function openAuth(){ el('authOv').style.display='flex'; }
+  function closeAuth(){ el('authOv').style.display='none'; }
+  document.addEventListener('click', function(e){
+    if(!GUEST) return;
+    var b = e.target.closest && e.target.closest('#ttsBtn,#sdBtn,#batchBtn,#cvSaveBtn,#recBtn,.add-voice,.pk-pay button');
+    if(b){ e.preventDefault(); e.stopPropagation(); openAuth(); }
+  }, true);
+  var PK = { cur:'pro',
+    basic:{ chars:'1.100.000', price:'99.000 ₫', per:'≈ 90 ₫ / 1.000 ký tự', tag:'Dùng thử dài', est:['≈ 18 giờ giọng đọc','≈ 220 hiệu ứng âm thanh 5 giây','≈ 45 bản nhạc 1 phút'] },
+    pro:{ chars:'3.800.000', price:'299.000 ₫', per:'≈ 79 ₫ / 1.000 ký tự', tag:'Rẻ hơn 12%', est:['≈ 63 giờ giọng đọc','≈ 760 hiệu ứng âm thanh 5 giây','≈ 158 bản nhạc 1 phút'] } };
+  function pkPick(k){
+    PK.cur=k; var p=PK[k];
+    el('pkB').classList.toggle('on',k==='basic'); el('pkP').classList.toggle('on',k==='pro');
+    el('pkChars').textContent=p.chars; el('pkTag').textContent=p.tag; el('pkPrice').textContent=p.price; el('pkPer').textContent=p.per;
+    el('pkEst').innerHTML=p.est.map(function(x){return '<li>'+x+'</li>';}).join('');
+  }
+  function buyPack(){ if(GUEST){ openAuth(); return; } openNap(); chooseNap(PK.cur); }
 
   var IS_RECOVERY = location.hash.indexOf('type=recovery') > -1;
+  var ROUTED=false;
+  function routeHash(){
+    if(ROUTED) return; ROUTED=true;
+    var hv = (location.hash||'').replace('#','');
+    if(/^(audio|music|sfx|price|clone|batch|affiliate|account)$/.test(hv)) showView(hv);
+  }
+  window.addEventListener('DOMContentLoaded', function(){
+    sdKind('sfx');
+    if(/[?&](dang-nhap|login)/.test(location.search)) openAuth();
+  });
   function showReset(){
-    el('authBox').style.display='none';
+    closeAuth();
     el('dashBox').style.display='none';
     el('resetBox').style.display='block';
     el('logoutBtn').style.display='none';
@@ -780,9 +898,12 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
 
   async function renderState(session){
     if (session && session.user) {
-      el('authBox').style.display='none';
+      GUEST=false; closeAuth();
       el('dashBox').style.display='block';
       el('logoutBtn').style.display='inline-block';
+      el('sbUser').style.display='flex'; el('sbGuest').style.display='none';
+      el('tbWho').textContent = (session.user.email||'').split('@')[0];
+      el('sbAva').textContent = ((session.user.email||'M')[0]||'M').toUpperCase();
       el('userEmail').textContent = session.user.email;
       // Lấy hồ sơ (tên + credit)
       const { data: prof } = await sb.from('profiles').select('name, credits').eq('id', session.user.id).single();
@@ -790,13 +911,19 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
       var creditVal = prof ? Number(prof.credits).toLocaleString('vi-VN') : '0';
       el('creditNum').innerHTML = creditVal + t('<small> ký tự</small>');
       if(el('creditMini')) el('creditMini').textContent = creditVal;
+      if(el('creditBig')) el('creditBig').textContent = creditVal;
       loadAffiliate();
       akLoad();
       loadPublicVoices();
+      routeHash();
     } else {
-      el('authBox').style.display='block';
-      el('dashBox').style.display='none';
+      GUEST=true;
+      el('dashBox').style.display='block';
       el('logoutBtn').style.display='none';
+      el('sbUser').style.display='none'; el('sbGuest').style.display='flex';
+      el('tbWho').textContent = t('KHÁCH');
+      loadPublicVoices();
+      routeHash();
     }
   }
 
@@ -893,19 +1020,28 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
     return fetch(SUPABASE_URL+'/functions/v1/am-thanh/'+path, Object.assign({headers:h}, opts||{}));
   }
   async function sdLoad(){
-    if(!sb || SD.gia) { sdUpd(); return; }
+    if(!sb || SD.gia || GUEST) { sdUpd(); return; }
     try{ var r=await sdCall('gia'); SD.gia=await r.json(); }catch(e){}
     sdUpd();
   }
   function sdKind(k){
     SD.kind=k; var L=SD_LIM[k], sl=el('sdSec');
     sl.min=L.min; sl.max=L.max; sl.value=L.md; el('sdText').placeholder=L.ph;
-    [['sfx','sdKindSfx'],['music','sdKindMusic']].forEach(function(a){ var b=el(a[1]), on=(a[0]===k); b.style.background=on?'':'#fff'; b.style.color=on?'':'var(--ink)'; b.style.border=on?'':'1px solid var(--line, #ddd)'; });
-    el('sdInstrWrap').style.display = k==='music'?'block':'none';
+    el('sdKindSfx').classList.toggle('on',k==='sfx'); el('sdKindMusic').classList.toggle('on',k==='music');
+    el('sdInstrWrap').style.display = k==='music'?'flex':'none';
+    el('sdTitle').textContent = k==='music' ? 'Âm nhạc' : 'Hiệu ứng âm thanh';
+    el('sdDesc').textContent = k==='music' ? 'Mô tả bản nhạc bạn muốn: thể loại, nhạc cụ, cảm xúc, nhịp. Nên viết bằng tiếng Anh.' : 'Mô tả âm thanh bạn muốn tạo, nên viết bằng tiếng Anh. Ví dụ: Thunder rumbling in the distance';
+    el('sdText').maxLength = k==='music'?512:450; el('sdLen').textContent = el('sdText').value.length+'/'+el('sdText').maxLength;
+    el('sdMinL').textContent = fmtSec(L.min); el('sdMaxL').textContent = fmtSec(L.max);
+    var SUG = k==='music' ? ['cinematic piano','lofi chill beat','epic orchestral','acoustic guitar','vietnamese ballad','dark ambient','upbeat corporate','house funk']
+                          : ['door creak','thunder','footsteps on gravel','whoosh transition','crowd cheering','glass breaking','rain on window','camera shutter'];
+    el('sdSug').innerHTML = '<span class="lbl">Gợi ý</span>' + SUG.map(function(x){ return '<button type="button" class="chip" onclick="sdAddSug(this.textContent)">'+x+'</button>'; }).join('');
     sdUpd();
   }
+  function fmtSec(s){ return s>=60 ? (Math.floor(s/60)+' phút'+(s%60?' '+s%60+' giây':'')) : s+' giây'; }
+  function sdAddSug(x){ var t=el('sdText'); t.value = t.value.trim() ? (t.value.trim().replace(/[.,]$/,'')+', '+x) : x; t.dispatchEvent(new Event('input')); }
   function sdUpd(){
-    var sec=+el('sdSec').value, g=SD.gia;
+    var sec=+el('sdSec').value, g=SD.gia || {mo:true,sfx:1000,music:400};
     el('sdSecVal').textContent = sec>=60 ? (Math.floor(sec/60)+' phút '+(sec%60?sec%60+' giây':'')) : sec+' giây';
     var per = g ? (SD.kind==='sfx'?g.sfx:g.music) : 0;
     el('sdCost').textContent = per ? (per*sec).toLocaleString('vi-VN')+' ký tự' : '—';
@@ -976,6 +1112,7 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
     var cv = Number(v).toLocaleString('vi-VN');
     if(el('creditNum')) el('creditNum').innerHTML = cv + '<small> k\u00fd t\u1ef1</small>';
     if(el('creditMini')) el('creditMini').textContent = cv;
+    if(el('creditBig')) el('creditBig').textContent = cv;
   }
   function isRateLimited(r, d){ return !!(r && (r.status===429 || (d && d.rate_limited))); }
   function rateText(d){ return '\ud83d\udea6 ' + ((d && d.error) || t('Bạn tạo hơi nhanh — nghỉ chút rồi thử lại nhé.')); }
