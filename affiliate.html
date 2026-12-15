@@ -79,7 +79,7 @@
   @media(max-width:520px){.langsw-cur{display:none}}
 
   /* HERO */
-  header{padding:70px 0 48px}
+  .hero{padding:70px 0 48px}
   .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;
     letter-spacing:.12em; text-transform:uppercase; color:var(--gold);
     background:var(--gold-soft); border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
@@ -154,8 +154,60 @@
   footer{padding:38px 0 60px; color:var(--muted); font-size:13.5px; text-align:center}
 </style>
 
-<nav><div class="nav-in">
-  <a class="brand" href="index.html"><span class="mk">🎙️</span> <span>MMTAI<span style="margin-left:0">.APP</span></span></a>
+<link rel="stylesheet" href="ui.css">
+<script src="ui.js"></script>
+<style>
+  /* khung mới: kiểu riêng trang con */
+  .mainc .wrap{max-width:980px}
+  .hero{background:transparent!important}
+  .hero h1{letter-spacing:-.03em}
+  .eyebrow{color:var(--t-acc)!important;font-family:"JetBrains Mono",monospace;letter-spacing:.14em!important}
+  .btn-dark{background:var(--t-acc)!important;color:#fff!important;border-radius:999px!important;border-color:var(--t-acc)!important}
+  .btn-dark:hover{background:var(--t-acc2)!important}
+  .btn-out{background:#fff!important;color:var(--t-ink)!important;border-radius:999px!important}
+  pre{background:#0D1B33!important;color:#E6ECF7!important;border-radius:18px!important;border:1px solid rgba(255,255,255,.06)}
+  code{background:var(--t-acc-soft);border-color:#D6E2FB}
+  pre code{background:none!important;border:0!important}
+  table{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--t-bd)}
+  th{background:rgba(13,27,51,.04)!important;font-size:13px;color:var(--t-sub)}
+  th,td{border-bottom:1px solid var(--t-bd)!important}
+
+  .mainc .wrap{max-width:1040px}
+  .hero{padding:46px 0 30px!important}
+  .badge12{border-radius:24px!important;background:radial-gradient(120% 90% at 85% 0%,rgba(96,165,250,.55),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(37,99,235,.45),transparent 60%),#0D1B33!important;color:#fff!important;border:0!important}
+  section{background:transparent!important}
+  footer{background:transparent!important;border:0!important}
+</style>
+<div class="app" id="app">
+<aside class="sb">
+  <a class="sb-brand" href="index.html"><span class="sb-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><b>MMTAI.APP</b><small>GIỌNG ĐỌC · NHẠC · SFX</small></span></a>
+  <nav class="sb-nav">
+    <a class="sb-it" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg><span>Trang chủ</span></a>
+    <div class="sb-grp">
+      <button class="sb-it" onclick="this.parentNode.classList.toggle('closed')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/></svg><span>Công cụ giọng nói</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="sb-sub">
+        <a class="sb-it" href="tai-khoan.html#audio"><span>Văn bản thành giọng nói</span></a>
+        <a class="sb-it" href="tai-khoan.html#clone"><span>Nhân bản giọng nói</span></a>
+        <a class="sb-it" href="tai-khoan.html#batch"><span>Tạo hàng loạt</span></a>
+      </div>
+    </div>
+    <a class="sb-it" href="tai-khoan.html#music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Âm nhạc</span><span class="sb-new">MỚI</span></a>
+    <a class="sb-it" href="tai-khoan.html#sfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Hiệu ứng âm thanh</span><span class="sb-new">MỚI</span></a>
+    <a class="sb-it" href="tai-khoan.html#price"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Bảng giá</span></a>
+    <a class="sb-it on" href="affiliate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Tiếp thị liên kết</span></a>
+    <a class="sb-it" href="api.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>API</span></a>
+    <a class="sb-it" href="dieu-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Điều khoản</span></a>
+  </nav>
+  <div class="sb-foot">
+    <a class="sb-buy sb-login" href="tai-khoan.html?dang-nhap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg><span>Đăng nhập</span></a>
+  </div>
+</aside>
+<div class="sb-mask" onclick="sbToggle()"></div>
+<div class="mainc">
+<header class="tb">
+  <button class="tb-ic" onclick="sbToggle()" aria-label="Ẩn/hiện menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  <span class="tb-who">KHÁCH</span><a class="tb-tag" href="#tinh">Tính thu nhập</a>
+  <div class="tb-r">
   <div class="langsw" id="langsw">
     <button class="langsw-btn" id="langswBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ / Select language">
       <span class="langsw-globe">🌐</span><span class="langsw-cur" id="langswCur">Tiếng Việt</span><span class="langsw-chev">▾</span>
@@ -167,32 +219,34 @@
       <button class="langsw-item" type="button" role="menuitem" data-lang="ko"><span class="langsw-flag">🇰🇷</span><span class="langsw-name">한국어</span><span class="langsw-check">✓</span></button>
     </div>
   </div>
-  <div style="display:flex;gap:10px;flex:0 0 auto"><a href="index.html" class="btn btn-out" style="padding:9px 15px;font-size:14px" data-i18n="nav.home">← Trang chủ</a><a href="tai-khoan.html" class="btn btn-dark" style="padding:9px 16px;font-size:14px" data-i18n="nav.signup">Đăng ký ngay</a></div>
-</div></nav>
+  <a href="tai-khoan.html" class="sb-buy">Vào app</a>
+  <span class="tb-soc"><a href="https://www.facebook.com/tan.seven.833631/" target="_blank" rel="noopener" style="background:#1877F2" title="Facebook">f</a><a href="https://zalo.me/g/gqjcnwu1hfmqa1zk6iat" target="_blank" rel="noopener" style="background:#0068FF" title="Zalo">Z</a></span>
+  </div>
+</header>
 
-<header><div class="wrap">
+<section class="hero"><div class="wrap">
   <span class="eyebrow" data-i18n="hero.eyebrow">💰 Chương trình Affiliate</span>
   <div class="hero-grid">
     <div>
-      <h1 data-i18n="hero.h1">Giới thiệu bạn bè,<br><span class="u">nhận 12% mỗi đơn</span></h1>
-      <p class="lead" data-i18n="hero.lead">Chia sẻ MMTAI.APP tới cộng đồng làm YouTube. Khách dùng qua link của bạn trả phí hàng tháng — <b style="color:var(--ink)">bạn nhận 12% đều đặn mỗi tháng</b>, khách còn dùng là bạn còn có tiền. Thu nhập thụ động, không vốn, không rủi ro.</p>
+      <h1 data-i18n="hero.h1">Giới thiệu bạn bè,<br><span class="u">nhận 15% mỗi đơn</span></h1>
+      <p class="lead" data-i18n="hero.lead">Chia sẻ MMTAI.APP tới cộng đồng làm YouTube. Khách dùng qua link của bạn trả phí hàng tháng — <b style="color:var(--ink)">bạn nhận 15% đều đặn mỗi tháng</b>, khách còn dùng là bạn còn có tiền. Thu nhập thụ động, không vốn, không rủi ro.</p>
       <div class="hero-cta">
         <a href="tai-khoan.html" class="btn btn-dark" data-i18n="hero.cta1">Lấy link giới thiệu →</a>
         <a href="#tinh" class="btn btn-out" data-i18n="hero.cta2">Tính thử thu nhập</a>
       </div>
     </div>
     <div class="badge12">
-      <div class="big">12%</div>
+      <div class="big">15%</div>
       <div class="lbl" data-i18n="badge.lbl">hoa hồng mỗi tháng, đều đặn</div>
       <div class="hr"></div>
       <div class="rows">
-        <div><span class="ck">✓</span> <span data-i18n="badge.r1">12% mỗi tháng khách còn dùng</span></div>
+        <div><span class="ck">✓</span> <span data-i18n="badge.r1">15% mỗi tháng khách còn dùng</span></div>
         <div><span class="ck">✓</span> <span data-i18n="badge.r2">Thu nhập thụ động, tự động</span></div>
         <div><span class="ck">✓</span> <span data-i18n="badge.r3">Link riêng, theo dõi minh bạch</span></div>
       </div>
     </div>
   </div>
-</div></header>
+</div></section>
 
 <section><div class="wrap">
   <div class="sec-head">
@@ -202,7 +256,7 @@
   <div class="steps">
     <div class="step"><div class="ic">🔗</div><div class="no" data-i18n="step1.no">BƯỚC 01</div><h3 data-i18n="step1.h3">Lấy link riêng</h3><p data-i18n="step1.p">Đăng ký miễn phí, nhận ngay đường link giới thiệu gắn tên bạn.</p></div>
     <div class="step"><div class="ic">📣</div><div class="no" data-i18n="step2.no">BƯỚC 02</div><h3 data-i18n="step2.h3">Chia sẻ khắp nơi</h3><p data-i18n="step2.p">Dán link vào video YouTube, nhóm Zalo, Facebook, TikTok, bạn bè làm nội dung…</p></div>
-    <div class="step"><div class="ic">🤑</div><div class="no" data-i18n="step3.no">BƯỚC 03</div><h3 data-i18n="step3.h3">Nhận 12% mỗi tháng</h3><p data-i18n="step3.p">Khách còn trả phí tháng nào, bạn nhận 12% tháng đó. Càng nhiều khách, thu nhập thụ động càng lớn.</p></div>
+    <div class="step"><div class="ic">🤑</div><div class="no" data-i18n="step3.no">BƯỚC 03</div><h3 data-i18n="step3.h3">Nhận 15% mỗi tháng</h3><p data-i18n="step3.p">Khách còn trả phí tháng nào, bạn nhận 15% tháng đó. Càng nhiều khách, thu nhập thụ động càng lớn.</p></div>
   </div>
 </div></section>
 
@@ -237,14 +291,14 @@
       </div>
       <div class="amt" id="amt">717.600đ</div>
     </div>
-    <p class="fine" data-i18n="calc.fine">* Hoa hồng 12% mỗi tháng — khách còn dùng là bạn còn nhận, đều đặn. Thu nhập thực tế tuỳ số khách bạn giữ được.</p>
+    <p class="fine" data-i18n="calc.fine">* Hoa hồng 15% mỗi tháng — khách còn dùng là bạn còn nhận, đều đặn. Thu nhập thực tế tuỳ số khách bạn giữ được.</p>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <div class="sec-head"><h2 data-i18n="why.h2">Vì sao nên làm Affiliate MMTAI.APP?</h2></div>
   <div class="why">
-    <div class="wcard"><span class="ic">🚀</span><div><h3 data-i18n="why1.h3">Hoa hồng cao top thị trường</h3><p data-i18n="why1.p">12% — cao hơn nhiều chương trình khác chỉ 5-10%.</p></div></div>
+    <div class="wcard"><span class="ic">🚀</span><div><h3 data-i18n="why1.h3">Hoa hồng cao top thị trường</h3><p data-i18n="why1.p">15% — cao hơn nhiều chương trình khác chỉ 5-10%.</p></div></div>
     <div class="wcard"><span class="ic">🎯</span><div><h3 data-i18n="why2.h3">Sản phẩm dễ bán</h3><p data-i18n="why2.p">Dân YouTube ai cũng cần giọng đọc. Giới thiệu là có người mua.</p></div></div>
     <div class="wcard"><span class="ic">📊</span><div><h3 data-i18n="why3.h3">Minh bạch, dễ theo dõi</h3><p data-i18n="why3.p">Bảng điều khiển riêng: xem lượt click, đơn hàng, tiền hoa hồng.</p></div></div>
     <div class="wcard"><span class="ic">⚡</span><div><h3 data-i18n="why4.h3">Thanh toán nhanh</h3><p data-i18n="why4.p">Đủ ngưỡng là rút về tài khoản ngân hàng, không lằng nhằng.</p></div></div>
@@ -254,20 +308,23 @@
 <section id="dangky"><div class="wrap">
   <div class="final">
     <h2 data-i18n="final.h2">Sẵn sàng kiếm tiền cùng MMTAI.APP?</h2>
-    <p data-i18n="final.p">Đăng ký làm Affiliate miễn phí — nhận link riêng trong 1 phút và bắt đầu kiếm 12% ngay hôm nay.</p>
+    <p data-i18n="final.p">Đăng ký làm Affiliate miễn phí — nhận link riêng trong 1 phút và bắt đầu kiếm 15% ngay hôm nay.</p>
     <a href="tai-khoan.html" class="btn btn-dark" data-i18n="final.btn">Đăng ký làm Affiliate →</a>
   </div>
 </div></section>
 
-<footer><div class="wrap" data-i18n="footer">© 2026 MMTAI.APP · Chương trình Affiliate · Hoa hồng 12% mỗi đơn</div></footer>
+<footer><div class="wrap" data-i18n="footer">© 2026 MMTAI.APP · Chương trình Affiliate · Hoa hồng 15% mỗi đơn</div></footer>
 
+</div></div>
 <script>
+  function sbToggle(){ var a=document.querySelector(".app"); if(innerWidth<=900) a.classList.toggle("sb-open"); else a.classList.toggle("sb-off"); }
+
 /* ===== earnings calculator ===== */
 (function(){
   var rng=document.getElementById('rng'), cn=document.getElementById('cn'),
       amt=document.getElementById('amt'), yr=document.getElementById('yr'),
       perc=document.getElementById('perc'), plans=document.getElementById('plans');
-  var price=299000, RATE=0.12;
+  var price=299000, RATE=0.15;
   var LOCALE={vi:'vi-VN',en:'en-US',hi:'en-IN',ko:'ko-KR'};
   var YRSFX={vi:' / năm',en:' / year',hi:' / वर्ष',ko:' / 년'};
   function lang(){ return document.documentElement.lang || 'vi'; }
@@ -295,102 +352,102 @@ const I18N = {
   vi:{
     'nav.home':'← Trang chủ','nav.signup':'Đăng ký ngay',
     'hero.eyebrow':'💰 Chương trình Affiliate',
-    'hero.h1':'Giới thiệu bạn bè,<br><span class="u">nhận 12% mỗi đơn</span>',
-    'hero.lead':'Chia sẻ MMTAI.APP tới cộng đồng làm YouTube. Khách dùng qua link của bạn trả phí hàng tháng — <b style="color:var(--ink)">bạn nhận 12% đều đặn mỗi tháng</b>, khách còn dùng là bạn còn có tiền. Thu nhập thụ động, không vốn, không rủi ro.',
+    'hero.h1':'Giới thiệu bạn bè,<br><span class="u">nhận 15% mỗi đơn</span>',
+    'hero.lead':'Chia sẻ MMTAI.APP tới cộng đồng làm YouTube. Ai đăng ký qua link của bạn rồi mua ký tự — <b style="color:var(--ink)">bạn nhận 15% số tiền mỗi đơn</b>. Họ nạp thêm lần sau, bạn lại nhận tiếp. Không vốn, không rủi ro.',
     'hero.cta1':'Lấy link giới thiệu →','hero.cta2':'Tính thử thu nhập',
-    'badge.lbl':'hoa hồng mỗi tháng, đều đặn',
-    'badge.r1':'12% mỗi tháng khách còn dùng','badge.r2':'Thu nhập thụ động, tự động','badge.r3':'Link riêng, theo dõi minh bạch',
+    'badge.lbl':'hoa hồng trên mỗi đơn khách mua',
+    'badge.r1':'15% mọi đơn, kể cả lần nạp sau','badge.r2':'Thu nhập thụ động, tự động','badge.r3':'Link riêng, theo dõi minh bạch',
     'steps.h2':'Kiếm tiền chỉ với 3 bước','steps.sub':'Đơn giản như chia sẻ một video — nhưng lần này bạn được trả tiền.',
     'step1.no':'BƯỚC 01','step1.h3':'Lấy link riêng','step1.p':'Đăng ký miễn phí, nhận ngay đường link giới thiệu gắn tên bạn.',
     'step2.no':'BƯỚC 02','step2.h3':'Chia sẻ khắp nơi','step2.p':'Dán link vào video YouTube, nhóm Zalo, Facebook, TikTok, bạn bè làm nội dung…',
-    'step3.no':'BƯỚC 03','step3.h3':'Nhận 12% mỗi tháng','step3.p':'Khách còn trả phí tháng nào, bạn nhận 12% tháng đó. Càng nhiều khách, thu nhập thụ động càng lớn.',
+    'step3.no':'BƯỚC 03','step3.h3':'Nhận 15% mỗi đơn','step3.p':'Khách mua gói nào, bạn nhận 15% đơn đó — lần nạp đầu hay lần nạp thứ mười cũng vậy. Càng nhiều khách, thu nhập càng lớn.',
     'calc.h2':'Thu nhập của bạn có thể là bao nhiêu?','calc.sub':'Kéo thanh trượt xem bạn kiếm được bao nhiêu mỗi tháng.',
-    'calc.planlabel':'Khách chọn gói','calc.plan.basic':'Cơ bản · 99k/th','calc.plan.pro':'Pro · 299k/th',
-    'calc.perlabel':'Hoa hồng / khách / tháng','calc.rnglabel':'Số khách đang dùng qua link của bạn','calc.custunit':'khách đang dùng',
+    'calc.planlabel':'Khách chọn gói','calc.plan.basic':'Cơ bản · 99k','calc.plan.pro':'Pro · 299k',
+    'calc.perlabel':'Hoa hồng / đơn','calc.rnglabel':'Số đơn khách mua qua link của bạn mỗi tháng','calc.custunit':'đơn / tháng',
     'calc.reslabel':'💵 Bạn nhận mỗi tháng',
-    'calc.fine':'* Hoa hồng 12% mỗi tháng — khách còn dùng là bạn còn nhận, đều đặn. Thu nhập thực tế tuỳ số khách bạn giữ được.',
+    'calc.fine':'* 15% trên mỗi đơn khách mua qua link của bạn, kể cả các lần nạp thêm sau này. Thu nhập thực tế tuỳ số đơn.',
     'why.h2':'Vì sao nên làm Affiliate MMTAI.APP?',
-    'why1.h3':'Hoa hồng cao top thị trường','why1.p':'12% — cao hơn nhiều chương trình khác chỉ 5-10%.',
+    'why1.h3':'Hoa hồng cao top thị trường','why1.p':'15% mỗi đơn — trên cả đơn đầu lẫn mọi lần khách nạp thêm.',
     'why2.h3':'Sản phẩm dễ bán','why2.p':'Dân YouTube ai cũng cần giọng đọc. Giới thiệu là có người mua.',
-    'why3.h3':'Minh bạch, dễ theo dõi','why3.p':'Bảng điều khiển riêng: xem lượt click, đơn hàng, tiền hoa hồng.',
+    'why3.h3':'Minh bạch, dễ theo dõi','why3.p':'Xem số người bạn giới thiệu và tổng hoa hồng ngay trong tài khoản.',
     'why4.h3':'Thanh toán nhanh','why4.p':'Đủ ngưỡng là rút về tài khoản ngân hàng, không lằng nhằng.',
-    'final.h2':'Sẵn sàng kiếm tiền cùng MMTAI.APP?','final.p':'Đăng ký làm Affiliate miễn phí — nhận link riêng trong 1 phút và bắt đầu kiếm 12% ngay hôm nay.','final.btn':'Đăng ký làm Affiliate →',
-    'footer':'© 2026 MMTAI.APP · Chương trình Affiliate · Hoa hồng 12% mỗi đơn'
+    'final.h2':'Sẵn sàng kiếm tiền cùng MMTAI.APP?','final.p':'Đăng ký làm Affiliate miễn phí — nhận link riêng trong 1 phút và bắt đầu kiếm 15% mỗi đơn ngay hôm nay.','final.btn':'Đăng ký làm Affiliate →',
+    'footer':'© 2026 MMTAI.APP · Chương trình Affiliate · Hoa hồng 15% mỗi đơn'
   },
   en:{
     'nav.home':'← Home','nav.signup':'Sign up now',
     'hero.eyebrow':'💰 Affiliate Program',
-    'hero.h1':'Refer friends,<br><span class="u">earn 12% per sale</span>',
-    'hero.lead':'Share MMTAI.APP with the YouTube community. Customers who subscribe through your link pay monthly — <b style="color:var(--ink)">you earn 12% every single month</b>, for as long as they keep using it. Passive income, no capital, no risk.',
+    'hero.h1':'Refer friends,<br><span class="u">earn 15% on every order</span>',
+    'hero.lead':'Share MMTAI.APP with the YouTube community. When someone signs up through your link and buys credits — <b style="color:var(--ink)">you earn 15% of every order</b>. When they top up again, you earn again. No capital, no risk.',
     'hero.cta1':'Get your referral link →','hero.cta2':'Estimate your income',
-    'badge.lbl':'commission every month, recurring',
-    'badge.r1':'12% every month they stay','badge.r2':'Passive, automatic income','badge.r3':'Your own link, transparent tracking',
+    'badge.lbl':'commission on every customer order',
+    'badge.r1':'15% on every order, including top-ups','badge.r2':'Passive, automatic income','badge.r3':'Your own link, transparent tracking',
     'steps.h2':'Earn in just 3 steps','steps.sub':'As easy as sharing a video — except this time you get paid.',
     'step1.no':'STEP 01','step1.h3':'Get your link','step1.p':'Sign up free and instantly get a referral link tied to your name.',
     'step2.no':'STEP 02','step2.h3':'Share everywhere','step2.p':'Drop the link in your YouTube videos, Zalo/Facebook groups, TikTok, or with fellow creators…',
-    'step3.no':'STEP 03','step3.h3':'Earn 12% monthly','step3.p':'For every month a customer pays, you get 12%. The more customers, the bigger your passive income.',
-    'calc.h2':'How much could you earn?','calc.sub':'Drag the slider to see your monthly earnings.',
-    'calc.planlabel':'Customer’s plan','calc.plan.basic':'Basic · 99k/mo','calc.plan.pro':'Pro · 299k/mo',
-    'calc.perlabel':'Commission / customer / month','calc.rnglabel':'Customers active through your link','calc.custunit':'active customers',
+    'step3.no':'STEP 03','step3.h3':'Earn 15% per order','step3.p':'Whatever pack a customer buys, you get 15% of that order — whether it’s their first purchase or their tenth. More customers, more income.',
+    'calc.h2':'How much could you earn?','calc.sub':'Drag the slider to see what you could earn each month.',
+    'calc.planlabel':'Customer’s plan','calc.plan.basic':'Basic · 99k','calc.plan.pro':'Pro · 299k',
+    'calc.perlabel':'Commission / order','calc.rnglabel':'Orders through your link per month','calc.custunit':'orders / month',
     'calc.reslabel':'💵 You earn each month',
-    'calc.fine':'* 12% commission every month — you keep earning as long as customers stay. Actual income depends on how many customers you retain.',
+    'calc.fine':'* 15% of every order placed through your link, including future top-ups. Actual income depends on the number of orders.',
     'why.h2':'Why join MMTAI.APP Affiliate?',
-    'why1.h3':'Top-tier commission','why1.p':'12% — higher than most programs that offer just 5-10%.',
+    'why1.h3':'Top-tier commission','why1.p':'15% per order — on the first purchase and every top-up after it.',
     'why2.h3':'Easy to sell','why2.p':'Every YouTuber needs voiceovers. Recommend it and sales follow.',
-    'why3.h3':'Transparent tracking','why3.p':'Your own dashboard: track clicks, orders, and commission.',
+    'why3.h3':'Transparent tracking','why3.p':'See how many people you referred and your total commission right in your account.',
     'why4.h3':'Fast payouts','why4.p':'Hit the threshold and withdraw to your bank — no hassle.',
-    'final.h2':'Ready to earn with MMTAI.APP?','final.p':'Join the Affiliate program free — get your link in 1 minute and start earning 12% today.','final.btn':'Join as an Affiliate →',
-    'footer':'© 2026 MMTAI.APP · Affiliate Program · 12% commission per sale'
+    'final.h2':'Ready to earn with MMTAI.APP?','final.p':'Join the Affiliate program free — get your link in 1 minute and start earning 15% per order today.','final.btn':'Join as an Affiliate →',
+    'footer':'© 2026 MMTAI.APP · Affiliate Program · 15% commission per order'
   },
   hi:{
     'nav.home':'← होम','nav.signup':'अभी जुड़ें',
     'hero.eyebrow':'💰 एफिलिएट प्रोग्राम',
-    'hero.h1':'दोस्तों को रेफर करें,<br><span class="u">हर बिक्री पर 12% कमाएँ</span>',
-    'hero.lead':'MMTAI.APP को YouTube कम्युनिटी के साथ शेयर करें। आपके लिंक से सब्सक्राइब करने वाले ग्राहक हर महीने भुगतान करते हैं — <b style="color:var(--ink)">आप हर महीने 12% कमाते हैं</b>, जब तक वे इस्तेमाल करते रहें। पैसिव इनकम, न पूँजी, न जोखिम।',
+    'hero.h1':'दोस्तों को रेफर करें,<br><span class="u">हर ऑर्डर पर 15% कमाएँ</span>',
+    'hero.lead':'MMTAI.APP को YouTube कम्युनिटी के साथ शेयर करें। जो आपके लिंक से साइन अप करके क्रेडिट खरीदे — <b style="color:var(--ink)">आपको हर ऑर्डर का 15% मिलता है</b>। वे दोबारा टॉप-अप करें तो फिर से कमाई। न पूँजी, न जोखिम।',
     'hero.cta1':'अपना रेफरल लिंक पाएँ →','hero.cta2':'अपनी कमाई देखें',
-    'badge.lbl':'हर महीने कमीशन, नियमित',
-    'badge.r1':'हर महीने 12%, जब तक ग्राहक जुड़ा रहे','badge.r2':'पैसिव, ऑटोमैटिक इनकम','badge.r3':'अपना लिंक, पारदर्शी ट्रैकिंग',
+    'badge.lbl':'हर ग्राहक ऑर्डर पर कमीशन',
+    'badge.r1':'हर ऑर्डर पर 15%, टॉप-अप सहित','badge.r2':'पैसिव, ऑटोमैटिक इनकम','badge.r3':'अपना लिंक, पारदर्शी ट्रैकिंग',
     'steps.h2':'सिर्फ़ 3 स्टेप में कमाएँ','steps.sub':'एक वीडियो शेयर करने जितना आसान — बस इस बार आपको पैसे मिलते हैं।',
     'step1.no':'स्टेप 01','step1.h3':'अपना लिंक लें','step1.p':'मुफ़्त जुड़ें और तुरंत अपने नाम का रेफरल लिंक पाएँ।',
     'step2.no':'स्टेप 02','step2.h3':'हर जगह शेयर करें','step2.p':'लिंक को अपने YouTube वीडियो, Zalo/Facebook ग्रुप, TikTok या साथी क्रिएटर्स के साथ शेयर करें…',
-    'step3.no':'स्टेप 03','step3.h3':'हर महीने 12% कमाएँ','step3.p':'ग्राहक जिस महीने भुगतान करे, उस महीने आपको 12% मिलता है। जितने ज़्यादा ग्राहक, उतनी बड़ी पैसिव इनकम।',
-    'calc.h2':'आप कितना कमा सकते हैं?','calc.sub':'स्लाइडर खींचकर अपनी मासिक कमाई देखें।',
-    'calc.planlabel':'ग्राहक का प्लान','calc.plan.basic':'बेसिक · 99k/माह','calc.plan.pro':'प्रो · 299k/माह',
-    'calc.perlabel':'कमीशन / ग्राहक / माह','calc.rnglabel':'आपके लिंक से जुड़े सक्रिय ग्राहक','calc.custunit':'सक्रिय ग्राहक',
-    'calc.reslabel':'💵 आपकी मासिक कमाई',
-    'calc.fine':'* हर महीने 12% कमीशन — जब तक ग्राहक जुड़े रहें, आप कमाते रहें। असल कमाई इस पर निर्भर करती है कि आप कितने ग्राहक बनाए रखते हैं।',
+    'step3.no':'स्टेप 03','step3.h3':'हर ऑर्डर पर 15%','step3.p':'ग्राहक जो भी पैक खरीदे, उस ऑर्डर का 15% आपको — पहली खरीद हो या दसवीं।',
+    'calc.h2':'आप कितना कमा सकते हैं?','calc.sub':'स्लाइडर खिसकाकर देखें कि हर महीने कितना कमा सकते हैं।',
+    'calc.planlabel':'ग्राहक का प्लान','calc.plan.basic':'बेसिक · 99k','calc.plan.pro':'प्रो · 299k',
+    'calc.perlabel':'कमीशन / ऑर्डर','calc.rnglabel':'आपके लिंक से हर महीने ऑर्डर','calc.custunit':'ऑर्डर / महीना',
+    'calc.reslabel':'💵 हर महीने आपकी कमाई',
+    'calc.fine':'* आपके लिंक से हुए हर ऑर्डर का 15%, आगे के टॉप-अप सहित। असल कमाई ऑर्डर की संख्या पर निर्भर है।',
     'why.h2':'MMTAI.APP एफिलिएट क्यों चुनें?',
-    'why1.h3':'मार्केट में टॉप कमीशन','why1.p':'12% — ज़्यादातर प्रोग्राम्स के 5-10% से कहीं ज़्यादा।',
+    'why1.h3':'मार्केट में टॉप कमीशन','why1.p':'हर ऑर्डर पर 15% — पहली खरीद और हर टॉप-अप पर।',
     'why2.h3':'बेचने में आसान','why2.p':'हर YouTuber को वॉइसओवर चाहिए। सुझाइए और बिक्री होगी।',
-    'why3.h3':'पारदर्शी ट्रैकिंग','why3.p':'अपना डैशबोर्ड: क्लिक, ऑर्डर और कमीशन देखें।',
+    'why3.h3':'पारदर्शी ट्रैकिंग','why3.p':'अपने अकाउंट में ही देखें कितने लोगों को रेफर किया और कुल कमीशन।',
     'why4.h3':'तेज़ भुगतान','why4.p':'थ्रेशोल्ड पूरा होते ही बैंक अकाउंट में निकालें — कोई झंझट नहीं।',
-    'final.h2':'MMTAI.APP के साथ कमाने को तैयार?','final.p':'मुफ़्त एफिलिएट प्रोग्राम जॉइन करें — 1 मिनट में लिंक पाएँ और आज ही 12% कमाना शुरू करें।','final.btn':'एफिलिएट बनें →',
-    'footer':'© 2026 MMTAI.APP · एफिलिएट प्रोग्राम · हर बिक्री पर 12% कमीशन'
+    'final.h2':'MMTAI.APP के साथ कमाने को तैयार?','final.p':'मुफ़्त एफिलिएट प्रोग्राम जॉइन करें — 1 मिनट में लिंक पाएँ और आज ही हर ऑर्डर पर 15% कमाना शुरू करें।','final.btn':'एफिलिएट बनें →',
+    'footer':'© 2026 MMTAI.APP · एफिलिएट प्रोग्राम · हर ऑर्डर पर 15% कमीशन'
   },
   ko:{
     'nav.home':'← 홈','nav.signup':'지금 가입',
     'hero.eyebrow':'💰 제휴 프로그램',
-    'hero.h1':'친구를 추천하고<br><span class="u">판매마다 12% 받으세요</span>',
-    'hero.lead':'MMTAI.APP를 유튜브 커뮤니티에 공유하세요. 회원님 링크로 구독한 고객이 매달 결제하면 — <b style="color:var(--ink)">회원님은 매달 12%를 받습니다</b>. 고객이 계속 쓰는 한 수익이 계속 들어옵니다. 자본도 위험도 없는 패시브 인컴.',
+    'hero.h1':'친구를 추천하고<br><span class="u">주문마다 15% 받으세요</span>',
+    'hero.lead':'MMTAI.APP를 유튜브 커뮤니티에 공유하세요. 회원님 링크로 가입해 크레딧을 구매하면 — <b style="color:var(--ink)">주문 금액의 15%를 받습니다</b>. 다시 충전하면 또 받습니다. 자본도 위험도 없습니다.',
     'hero.cta1':'추천 링크 받기 →','hero.cta2':'수익 계산해보기',
-    'badge.lbl':'매달 받는 정기 커미션',
-    'badge.r1':'고객이 유지하는 한 매달 12%','badge.r2':'자동으로 쌓이는 패시브 수익','badge.r3':'전용 링크, 투명한 추적',
+    'badge.lbl':'고객 주문마다 지급되는 커미션',
+    'badge.r1':'추가 충전 포함 모든 주문 15%','badge.r2':'자동으로 쌓이는 패시브 수익','badge.r3':'전용 링크, 투명한 추적',
     'steps.h2':'단 3단계로 수익 창출','steps.sub':'영상 하나 공유하는 것만큼 쉬워요 — 이번엔 돈까지 받습니다.',
     'step1.no':'1단계','step1.h3':'전용 링크 받기','step1.p':'무료로 가입하면 내 이름이 담긴 추천 링크가 바로 나옵니다.',
     'step2.no':'2단계','step2.h3':'어디서나 공유','step2.p':'유튜브 영상, 잘로·페이스북 그룹, 틱톡, 동료 크리에이터에게 링크를 공유하세요…',
-    'step3.no':'3단계','step3.h3':'매달 12% 수익','step3.p':'고객이 결제하는 달마다 12%를 받습니다. 고객이 많을수록 패시브 수익도 커집니다.',
-    'calc.h2':'얼마나 벌 수 있을까요?','calc.sub':'슬라이더를 움직여 월 수익을 확인하세요.',
-    'calc.planlabel':'고객이 고른 요금제','calc.plan.basic':'베이직 · 99k/월','calc.plan.pro':'프로 · 299k/월',
-    'calc.perlabel':'커미션 / 고객 / 월','calc.rnglabel':'내 링크로 이용 중인 고객 수','calc.custunit':'명 이용 중',
+    'step3.no':'3단계','step3.h3':'주문마다 15%','step3.p':'고객이 어떤 팩을 사든 그 주문의 15%를 받습니다 — 첫 구매든 열 번째 충전이든 똑같습니다.',
+    'calc.h2':'얼마나 벌 수 있을까요?','calc.sub':'슬라이더를 움직여 매달 얼마를 벌 수 있는지 확인하세요.',
+    'calc.planlabel':'고객이 고른 요금제','calc.plan.basic':'베이직 · 99k','calc.plan.pro':'프로 · 299k',
+    'calc.perlabel':'커미션 / 주문','calc.rnglabel':'회원님 링크를 통한 월 주문 수','calc.custunit':'주문 / 월',
     'calc.reslabel':'💵 매달 받는 금액',
-    'calc.fine':'* 매달 12% 커미션 — 고객이 유지되는 한 계속 받습니다. 실제 수익은 유지 고객 수에 따라 달라집니다.',
+    'calc.fine':'* 회원님 링크를 통한 모든 주문의 15%, 이후 추가 충전 포함. 실제 수익은 주문 수에 따라 달라집니다.',
     'why.h2':'왜 MMTAI.APP 제휴일까요?',
-    'why1.h3':'업계 최고 수준 커미션','why1.p':'12% — 5~10%에 그치는 다른 프로그램보다 높습니다.',
+    'why1.h3':'업계 최고 수준 커미션','why1.p':'주문마다 15% — 첫 구매와 이후 모든 충전에 적용.',
     'why2.h3':'팔기 쉬운 제품','why2.p':'모든 유튜버에게 보이스오버가 필요합니다. 추천하면 바로 팔립니다.',
-    'why3.h3':'투명한 추적','why3.p':'전용 대시보드에서 클릭·주문·커미션을 확인하세요.',
+    'why3.h3':'투명한 추적','why3.p':'추천한 사람 수와 총 커미션을 계정에서 바로 확인하세요.',
     'why4.h3':'빠른 정산','why4.p':'기준 금액을 채우면 은행 계좌로 바로 출금, 번거로움 없이.',
-    'final.h2':'MMTAI.APP과 함께 벌 준비 됐나요?','final.p':'무료 제휴 프로그램에 가입하세요 — 1분 만에 링크를 받고 오늘부터 12% 수익을 시작하세요.','final.btn':'제휴사로 가입 →',
-    'footer':'© 2026 MMTAI.APP · 제휴 프로그램 · 판매당 12% 커미션'
+    'final.h2':'MMTAI.APP과 함께 벌 준비 됐나요?','final.p':'무료 제휴 프로그램에 가입하세요 — 1분 만에 링크를 받고 오늘부터 주문마다 15%를 벌어보세요.','final.btn':'제휴사로 가입 →',
+    'footer':'© 2026 MMTAI.APP · 제휴 프로그램 · 주문당 15% 커미션'
   }
 };
 const LANG_NAMES = { vi:'Tiếng Việt', en:'English', hi:'हिन्दी', ko:'한국어' };

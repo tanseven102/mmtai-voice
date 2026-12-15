@@ -49,7 +49,7 @@
   .langsw-item.on .langsw-check{opacity:1}
   @media(max-width:520px){.langsw-cur{display:none} .brand span:last-child{display:none}}
 
-  header{padding:56px 0 30px}
+  .hero{padding:56px 0 30px}
   .eyebrow{font-size:12.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
   h1{font-size:clamp(32px,5.5vw,48px); margin-top:12px}
   .upd{margin-top:14px; color:var(--muted); font-size:14.5px}
@@ -76,9 +76,58 @@
   footer{border-top:1px solid var(--line); padding:30px 0 60px; color:var(--muted); font-size:14px; text-align:center}
 </style>
 
-<nav><div class="nav-in">
-  <div class="brand"><span class="mk">🎙️</span> <span>MMTAI<span style="margin-left:0;color:var(--muted)">.APP</span></span></div>
-  <a class="back" href="index.html" data-i18n="nav.back">← Về trang chủ</a>
+<link rel="stylesheet" href="ui.css">
+<script src="ui.js"></script>
+<style>
+  /* khung mới: kiểu riêng trang con */
+  .mainc .wrap{max-width:980px}
+  .hero{background:transparent!important}
+  .hero h1{letter-spacing:-.03em}
+  .eyebrow{color:var(--t-acc)!important;font-family:"JetBrains Mono",monospace;letter-spacing:.14em!important}
+  .btn-dark{background:var(--t-acc)!important;color:#fff!important;border-radius:999px!important;border-color:var(--t-acc)!important}
+  .btn-dark:hover{background:var(--t-acc2)!important}
+  .btn-out{background:#fff!important;color:var(--t-ink)!important;border-radius:999px!important}
+  pre{background:#0D1B33!important;color:#E6ECF7!important;border-radius:18px!important;border:1px solid rgba(255,255,255,.06)}
+  code{background:var(--t-acc-soft);border-color:#D6E2FB}
+  pre code{background:none!important;border:0!important}
+  table{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--t-bd)}
+  th{background:rgba(13,27,51,.04)!important;font-size:13px;color:var(--t-sub)}
+  th,td{border-bottom:1px solid var(--t-bd)!important}
+
+  .mainc .wrap{max-width:860px}
+  .hero{padding:40px 0 18px!important}
+  footer{border:0!important}
+</style>
+<div class="app" id="app">
+<aside class="sb">
+  <a class="sb-brand" href="index.html"><span class="sb-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><b>MMTAI.APP</b><small>GIỌNG ĐỌC · NHẠC · SFX</small></span></a>
+  <nav class="sb-nav">
+    <a class="sb-it" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg><span>Trang chủ</span></a>
+    <div class="sb-grp">
+      <button class="sb-it" onclick="this.parentNode.classList.toggle('closed')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/></svg><span>Công cụ giọng nói</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="sb-sub">
+        <a class="sb-it" href="tai-khoan.html#audio"><span>Văn bản thành giọng nói</span></a>
+        <a class="sb-it" href="tai-khoan.html#clone"><span>Nhân bản giọng nói</span></a>
+        <a class="sb-it" href="tai-khoan.html#batch"><span>Tạo hàng loạt</span></a>
+      </div>
+    </div>
+    <a class="sb-it" href="tai-khoan.html#music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Âm nhạc</span><span class="sb-new">MỚI</span></a>
+    <a class="sb-it" href="tai-khoan.html#sfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Hiệu ứng âm thanh</span><span class="sb-new">MỚI</span></a>
+    <a class="sb-it" href="tai-khoan.html#price"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Bảng giá</span></a>
+    <a class="sb-it" href="affiliate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Tiếp thị liên kết</span></a>
+    <a class="sb-it" href="api.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>API</span></a>
+    <a class="sb-it on" href="dieu-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Điều khoản</span></a>
+  </nav>
+  <div class="sb-foot">
+    <a class="sb-buy sb-login" href="tai-khoan.html?dang-nhap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg><span>Đăng nhập</span></a>
+  </div>
+</aside>
+<div class="sb-mask" onclick="sbToggle()"></div>
+<div class="mainc">
+<header class="tb">
+  <button class="tb-ic" onclick="sbToggle()" aria-label="Ẩn/hiện menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  <span class="tb-who">KHÁCH</span>
+  <div class="tb-r">
   <div class="langsw" id="langsw">
     <button class="langsw-btn" id="langswBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ / Select language">
       <span class="langsw-globe">🌐</span><span class="langsw-cur" id="langswCur">Tiếng Việt</span><span class="langsw-chev">▾</span>
@@ -90,13 +139,16 @@
       <button class="langsw-item" type="button" role="menuitem" data-lang="ko"><span class="langsw-flag">🇰🇷</span><span class="langsw-name">한국어</span><span class="langsw-check">✓</span></button>
     </div>
   </div>
-</div></nav>
+  <a href="tai-khoan.html" class="sb-buy">Vào app</a>
+  <span class="tb-soc"><a href="https://www.facebook.com/tan.seven.833631/" target="_blank" rel="noopener" style="background:#1877F2" title="Facebook">f</a><a href="https://zalo.me/g/gqjcnwu1hfmqa1zk6iat" target="_blank" rel="noopener" style="background:#0068FF" title="Zalo">Z</a></span>
+  </div>
+</header>
 
-<header><div class="wrap">
+<section class="hero"><div class="wrap">
   <p class="eyebrow" data-i18n="hd.eyebrow">Pháp lý</p>
   <h1 data-i18n="hd.h1">Điều khoản sử dụng</h1>
   <p class="upd" data-i18n="hd.upd">Cập nhật: 30/08/2026</p>
-</div></header>
+</div></section>
 
 <div class="wrap">
   <p class="intro" data-i18n="intro">Khi tải, cài đặt hoặc sử dụng phần mềm / dịch vụ <b>MMTAI.APP</b> (“Dịch vụ”), bạn (“Người dùng”) xác nhận đã đọc, hiểu và đồng ý với toàn bộ điều khoản dưới đây. Nếu không đồng ý, vui lòng không sử dụng.</p>
@@ -155,7 +207,10 @@
 
 <footer data-i18n="footer">© 2026 MMTAI.APP · Bằng việc sử dụng, bạn đồng ý với các điều khoản trên.</footer>
 
+</div></div>
 <script>
+  function sbToggle(){ var a=document.querySelector(".app"); if(innerWidth<=900) a.classList.toggle("sb-open"); else a.classList.toggle("sb-off"); }
+
   /* ===== i18n — multi-language switcher (self-contained, no libraries) ===== */
   const I18N = {
     vi: {
@@ -202,7 +257,7 @@
       'nav.back':'← Back to home',
       'hd.eyebrow':'Legal',
       'hd.h1':'Terms of Service',
-      'hd.upd':'Updated: 30/08/2026',
+      'hd.upd':'Updated: August 30, 2026',
       'intro':'By downloading, installing or using the <b>MMTAI.APP</b> software / service (the “Service”), you (the “User”) confirm that you have read, understood and agree to all of the terms below. If you do not agree, please do not use the Service.',
       's1.h':'About the service',
       's1.p':'MMTAI.APP is an AI text-to-speech and voice-cloning tool for content creation (YouTube videos, podcasts, audiobooks, ads and more).',
@@ -212,11 +267,11 @@
       's2.li3':'You are <b>fully and solely responsible</b> for the voices you clone and the content you create.',
       's2.warn':'⚠️ MMTAI.APP only <b>provides the tool</b> — we are not responsible for how you use it.',
       's3.h':'Lawful use',
-      's3.p':'Do not use the Service to create content that breaks the law, infringes the rights of any person or organisation, or that involves fake news, fraud, incitement to hatred, pornography or harm. Violations lead to account suspension with no refund.',
+      's3.p':'Do not use the Service to create content that breaks Vietnamese law, infringes the rights of any person or organization, or involves fake news, fraud, incitement to hatred, pornography or harm. Violations lead to account suspension with no refund.',
       's4.h':'Copyright',
       's4.li1':'<b>Audio you generate:</b> belongs to you and may be used freely (including commercially), as long as you follow these Terms.',
       's4.li2':'<b>The software, built-in voices and technology:</b> belong to MMTAI.APP. Copying, reselling, modifying or reverse engineering them is prohibited.',
-      's5.h':'Account use',
+      's5.h':'Account license',
       's5.li1':'Each <b>account</b> is for your personal use only.',
       's5.li2':'Sharing, lending or reselling an account is prohibited.',
       's6.h':'Payment &amp; credits',

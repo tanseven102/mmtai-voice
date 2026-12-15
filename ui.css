@@ -215,3 +215,8 @@ nav.sb-nav{background:transparent!important;border:0!important;position:static!i
 #authBox .tabs{margin-right:34px}
 #authBox .nap-x{top:16px;right:16px}
 .btn.btn-out,.btn.ghost{color:var(--t-ink)!important;box-shadow:none!important;background:#fff!important}
+/* trang con: dòng gạch đầu chảy liền, chữ đậm không tách cột */
+.mainc li{display:block!important;position:relative;padding-left:18px}
+.mainc li::before{position:absolute;left:2px;top:0}
+.sb-brand b{color:#fff!important}
+.badge12 .lbl,.badge12 .rows,.badge12 .rows span{color:#D6E0F5!important}
