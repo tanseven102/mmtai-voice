@@ -1,0 +1,246 @@
+<meta charset="utf-8">
+<title>Kết nối AI (MCP) · MMTAI.APP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#fbfaf8; --bg2:#f3f1ec; --card:#ffffff;
+    --ink:#0b0b0c; --ink2:#2a2a2e; --muted:#71706c;
+    --line:#e8e5df; --line2:#dcd8d0; --btn:#0b0b0c; --btn-ink:#fff; --amber:#e39a2b; --good:#1f9d55;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    font-size:16.5px; line-height:1.7; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:760px; margin:0 auto; padding:0 22px}
+  h1,h2{margin:0; letter-spacing:-.02em; font-weight:800; line-height:1.15}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px}
+  .brand .mk{width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px}
+
+  nav{border-bottom:1px solid var(--line); background:rgba(251,250,248,.85); backdrop-filter:blur(10px); position:sticky; top:0; z-index:10}
+  .nav-in{max-width:1080px; margin:0 auto; padding:0 22px; height:64px; display:flex; align-items:center; gap:14px}
+  .back{font-size:14.5px; font-weight:600; color:var(--ink2); display:inline-flex; align-items:center; gap:6px}
+  .back:hover{color:var(--ink)}
+
+  /* language switcher (i18n) */
+  .langsw{position:relative; margin-left:auto}
+  .langsw-btn{display:inline-flex; align-items:center; gap:7px; font-family:inherit; font-size:14px; font-weight:600;
+    color:var(--ink2); background:var(--card); border:1px solid var(--line2); padding:7px 13px; border-radius:999px;
+    cursor:pointer; line-height:1; transition:border-color .15s, color .15s, box-shadow .2s}
+  .langsw-btn:hover{border-color:#bdb8ae; color:var(--ink)}
+  .langsw.open .langsw-btn{border-color:var(--ink)}
+  .langsw-globe{font-size:15px; line-height:1}
+  .langsw-cur{white-space:nowrap}
+  .langsw-chev{font-size:10px; color:var(--muted); transition:transform .18s}
+  .langsw.open .langsw-chev{transform:rotate(180deg)}
+  .langsw-menu{position:absolute; top:calc(100% + 8px); right:0; min-width:178px; background:var(--card);
+    border:1px solid var(--line2); border-radius:14px; padding:6px; display:none; flex-direction:column; gap:2px;
+    box-shadow:0 18px 44px -20px rgba(20,20,20,.34); z-index:80}
+  .langsw.open .langsw-menu{display:flex}
+  .langsw-item{display:flex; align-items:center; gap:10px; width:100%; font-family:inherit; font-size:14.5px;
+    font-weight:600; color:var(--ink2); background:transparent; border:0; padding:9px 11px; border-radius:9px;
+    cursor:pointer; text-align:left; transition:background .13s, color .13s}
+  .langsw-item:hover{background:var(--bg2); color:var(--ink)}
+  .langsw-flag{font-size:16px; flex:0 0 auto; line-height:1}
+  .langsw-name{flex:1}
+  .langsw-check{color:var(--good); font-weight:800; opacity:0; flex:0 0 auto}
+  .langsw-item.on{color:var(--ink)}
+  .langsw-item.on .langsw-check{opacity:1}
+  @media(max-width:520px){.langsw-cur{display:none} .brand span:last-child{display:none}}
+
+  .hero{padding:56px 0 30px}
+  .eyebrow{font-size:12.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  h1{font-size:clamp(32px,5.5vw,48px); margin-top:12px}
+  .upd{margin-top:14px; color:var(--muted); font-size:14.5px}
+
+  .intro{background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:8px 0 34px; color:var(--ink2); font-size:15.5px}
+
+  section.tos{padding:0 0 26px; border-bottom:1px solid var(--line); margin-bottom:26px}
+  section.tos:last-of-type{border-bottom:0}
+  h2{font-size:21px; display:flex; gap:12px; align-items:baseline}
+  h2 .no{font-variant-numeric:tabular-nums; color:var(--muted); font-size:16px; font-weight:800; min-width:24px}
+  .tos p, .tos li{color:var(--ink2)}
+  .tos p{margin:12px 0 0}
+  .tos ul{margin:12px 0 0; padding-left:4px; list-style:none; display:flex; flex-direction:column; gap:10px}
+  .tos li{display:flex; gap:10px}
+  .tos li::before{content:"•"; color:var(--amber); font-weight:900; flex:0 0 auto}
+  .warn{background:#fdf6e9; border:1px solid #f0dcae; border-radius:12px; padding:14px 16px; margin-top:14px; font-size:15px; color:#6f4f12}
+  b{color:var(--ink)}
+
+  .contact{background:var(--ink); color:#fff; border-radius:18px; padding:26px 26px; margin:12px 0 40px}
+  .contact h2{color:#fff}
+  .contact a{color:#fff; text-decoration:underline; text-underline-offset:3px}
+  .contact .rows{margin-top:12px; display:flex; flex-direction:column; gap:6px; color:#d7d6d2; font-size:15px}
+
+  footer{border-top:1px solid var(--line); padding:30px 0 60px; color:var(--muted); font-size:14px; text-align:center}
+</style>
+
+<link rel="stylesheet" href="ui.css">
+<script src="ui.js"></script>
+<style>
+  /* khung mới: kiểu riêng trang con */
+  .mainc .wrap{max-width:980px}
+  .hero{background:transparent!important}
+  .hero h1{letter-spacing:-.03em}
+  .eyebrow{color:var(--t-acc)!important;font-family:"JetBrains Mono",monospace;letter-spacing:.14em!important}
+  .btn-dark{background:var(--t-acc)!important;color:#fff!important;border-radius:999px!important;border-color:var(--t-acc)!important}
+  .btn-dark:hover{background:var(--t-acc2)!important}
+  .btn-out{background:#fff!important;color:var(--t-ink)!important;border-radius:999px!important}
+  pre{background:#0D1B33!important;color:#E6ECF7!important;border-radius:18px!important;border:1px solid rgba(255,255,255,.06)}
+  code{background:var(--t-acc-soft);border-color:#D6E2FB}
+  pre code{background:none!important;border:0!important}
+  table{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--t-bd)}
+  th{background:rgba(13,27,51,.04)!important;font-size:13px;color:var(--t-sub)}
+  th,td{border-bottom:1px solid var(--t-bd)!important}
+
+  .mainc .wrap{max-width:860px}
+  .hero{padding:40px 0 18px!important}
+  footer{border:0!important}
+</style>
+<style>
+  html[lang="vi"] .en{display:none!important} html:not([lang="vi"]) .vi{display:none!important}
+  .kn{display:grid;gap:18px;margin:8px 0 40px}
+  .kbox{background:#fff;border:1px solid var(--t-bd);border-radius:24px;padding:24px 26px;box-shadow:0 24px 70px rgba(13,27,51,.05)}
+  .kbox h2{font-size:20px;margin:0 0 6px} .kbox p{color:var(--t-sub);margin:0 0 12px}
+  .url{display:flex;gap:8px;align-items:center;background:var(--t-acc-soft);border:1px solid #D6E2FB;border-radius:16px;padding:10px 10px 10px 16px}
+  .url code{flex:1;background:none;border:0;font-size:14px;word-break:break-all}
+  .cp{font:inherit;font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:999px;border:0;background:var(--t-acc);color:#fff;cursor:pointer;white-space:nowrap}
+  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .kbox{min-width:0} .kbox pre{white-space:pre-wrap;word-break:break-all;font-size:12.5px;padding:14px 16px} .kn{min-width:0}
+  .apps .kbox h3{margin:0 0 8px;font-size:16px}
+  .apps ol{margin:0;padding-left:20px;color:var(--t-ink);font-size:14.5px} .apps li{display:list-item!important;padding-left:2px!important;margin:3px 0}
+  .apps li::before{content:none!important}
+  .tools td:first-child{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+  .tag.r{background:#E7F5EE;color:var(--t-ok)} .tag.w{background:#FFF1E3;color:#A4560B}
+  .pro{background:#0D1B33;color:#fff;border-radius:20px;padding:16px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .pro b{color:#fff} .pro span{color:#C9D5EC;font-size:14.5px}
+  @media(max-width:800px){.apps{grid-template-columns:1fr}}
+</style>
+<div class="app" id="app">
+<aside class="sb">
+  <a class="sb-brand" href="index.html"><span class="sb-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><b>MMTAI.APP</b><small>GIỌNG ĐỌC · NHẠC · SFX</small></span></a>
+  <nav class="sb-nav">
+    <a class="sb-it" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg><span>Trang chủ</span></a>
+    <div class="sb-grp">
+      <button class="sb-it" onclick="this.parentNode.classList.toggle('closed')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/></svg><span>Công cụ giọng nói</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="sb-sub">
+        <a class="sb-it" href="tai-khoan.html#audio"><span>Văn bản thành giọng nói</span></a>
+        <a class="sb-it" href="tai-khoan.html#clone"><span>Nhân bản giọng nói</span></a>
+        <a class="sb-it" href="tai-khoan.html#batch"><span>Tạo hàng loạt</span></a>
+      </div>
+    </div>
+    <a class="sb-it" href="tai-khoan.html#music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Âm nhạc</span><span class="sb-new">MỚI</span></a>
+    <a class="sb-it" href="tai-khoan.html#sfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Hiệu ứng âm thanh</span><span class="sb-new">MỚI</span></a>
+    <a class="sb-it" href="tai-khoan.html#price"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Bảng giá</span></a>
+    <a class="sb-it" href="affiliate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Tiếp thị liên kết</span></a>
+    <a class="sb-it" href="api.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>API</span></a>
+    <a class="sb-it on" href="ket-noi-ai.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7ZM12 16v5"/></svg><span>Kết nối AI</span><span class="sb-new">MỚI</span></a>
+    <a class="sb-it" href="dieu-khoan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Điều khoản</span></a>
+  </nav>
+  <div class="sb-foot">
+    <a class="sb-buy sb-login" href="tai-khoan.html?dang-nhap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg><span>Đăng nhập</span></a>
+  </div>
+</aside>
+<div class="sb-mask" onclick="sbToggle()"></div>
+<div class="mainc">
+<header class="tb">
+  <button class="tb-ic" onclick="sbToggle()" aria-label="Ẩn/hiện menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  <span class="tb-who">KHÁCH</span>
+  <div class="tb-r">
+  <div class="langsw" id="langsw">
+    <button class="langsw-btn" id="langswBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ / Select language">
+      <span class="langsw-globe">🌐</span><span class="langsw-cur" id="langswCur">Tiếng Việt</span><span class="langsw-chev">▾</span>
+    </button>
+    <div class="langsw-menu" id="langswMenu" role="menu">
+      <button class="langsw-item" type="button" role="menuitem" data-lang="vi"><span class="langsw-flag">🇻🇳</span><span class="langsw-name">Tiếng Việt</span><span class="langsw-check">✓</span></button>
+      <button class="langsw-item" type="button" role="menuitem" data-lang="en"><span class="langsw-flag">🇺🇸</span><span class="langsw-name">English</span><span class="langsw-check">✓</span></button>
+      <button class="langsw-item" type="button" role="menuitem" data-lang="hi"><span class="langsw-flag">🇮🇳</span><span class="langsw-name">हिन्दी</span><span class="langsw-check">✓</span></button>
+      <button class="langsw-item" type="button" role="menuitem" data-lang="ko"><span class="langsw-flag">🇰🇷</span><span class="langsw-name">한국어</span><span class="langsw-check">✓</span></button>
+    </div>
+  </div>
+  <a href="tai-khoan.html" class="sb-buy">Vào app</a>
+  <span class="tb-soc"><a href="https://www.facebook.com/tan.seven.833631/" target="_blank" rel="noopener" style="background:#1877F2" title="Facebook">f</a><a href="https://zalo.me/g/gqjcnwu1hfmqa1zk6iat" target="_blank" rel="noopener" style="background:#0068FF" title="Zalo">Z</a></span>
+  </div>
+</header>
+
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">MCP · CLAUDE · CHATGPT · CURSOR</p>
+  <h1><span class="vi">Kết nối MMTAI.APP với trợ lý AI</span><span class="en">Connect MMTAI.APP to your AI assistant</span></h1>
+  <p class="vi" style="color:var(--t-sub);font-size:17px;max-width:680px">Dán một đường dẫn vào Claude, ChatGPT hoặc Cursor là trợ lý AI tự chọn giọng, đọc kịch bản thành MP3, soạn nhạc nền và tạo tiếng động cho bạn — ngay trong khung chat.</p>
+  <p class="en" style="color:var(--t-sub);font-size:17px;max-width:680px">Paste one link into Claude, ChatGPT or Cursor and your AI assistant picks voices, turns scripts into MP3 voiceovers, composes background music and creates sound effects — right in the chat.</p>
+</div></section>
+
+<div class="wrap kn">
+  <div class="pro"><span class="vi"><b>Dành cho gói Pro.</b> Dùng chung số ký tự với tài khoản: giọng đọc 2 ký tự / chữ, SFX 1.000 ký tự / giây, nhạc 400 ký tự / giây. Lỗi thì tự hoàn.</span><span class="en"><b>Included in the Pro pack.</b> Uses your account balance: voiceover 2 characters per text character, SFX 1,000 characters/second, music 400 characters/second. Refunded automatically on errors.</span><a class="sb-buy" href="tai-khoan.html#price" style="width:auto;padding:9px 18px"><span class="vi">Mua gói Pro</span><span class="en">Get Pro</span></a></div>
+
+  <div class="kbox">
+    <h2>1. <span class="vi">Đường dẫn MCP</span><span class="en">MCP server URL</span></h2>
+    <p class="vi">Đăng nhập bằng tài khoản MMTAI.APP (OAuth): ứng dụng AI mở trang đăng nhập, bạn xem quyền rồi bấm <b>Cho phép</b>. Không phải dán khoá.</p>
+    <p class="en">Sign in with your MMTAI.APP account (OAuth): the AI app opens a sign-in page, you review the permissions and click <b>Allow</b>. No key to paste.</p>
+    <div class="url"><code>https://idnfafxgrbabypfokgve.supabase.co/functions/v1/mcp</code><button class="cp" onclick="cp(this,'https://idnfafxgrbabypfokgve.supabase.co/functions/v1/mcp')"><span class="vi">Sao chép</span><span class="en">Copy</span></button></div>
+  </div>
+
+  <div class="apps">
+    <div class="kbox"><h3>Claude (claude.ai · Desktop)</h3>
+      <ol class="vi"><li>Mở <b>Cài đặt → Connectors</b> (Trình kết nối).</li><li>Bấm <b>Add custom connector</b>, tên: <code>MMTAI.APP</code>, dán đường dẫn MCP ở trên.</li><li>Bấm <b>Connect</b> → đăng nhập MMTAI.APP → <b>Cho phép</b>.</li><li>Trong chat, bật connector MMTAI.APP rồi gõ: <i>"Đọc đoạn này bằng giọng Minh Đức"</i>.</li></ol>
+      <ol class="en"><li>Open <b>Settings → Connectors</b>.</li><li>Click <b>Add custom connector</b>, name <code>MMTAI.APP</code>, paste the MCP URL above.</li><li>Click <b>Connect</b> → sign in to MMTAI.APP → <b>Allow</b>.</li><li>In a chat, enable the MMTAI.APP connector and type: <i>"Read this paragraph with the voice Adam"</i>.</li></ol>
+    </div>
+    <div class="kbox"><h3>ChatGPT</h3>
+      <ol class="vi"><li>Mở <b>Settings → Apps &amp; Connectors</b>, bật <b>Developer mode</b> (Chế độ nhà phát triển).</li><li>Bấm <b>Create</b>, tên <code>MMTAI.APP</code>, dán đường dẫn MCP, chọn đăng nhập <b>OAuth</b>.</li><li>Đăng nhập MMTAI.APP → <b>Cho phép</b>.</li><li>Trong chat chọn MMTAI.APP ở mục công cụ.</li></ol>
+      <ol class="en"><li>Open <b>Settings → Apps &amp; Connectors</b> and turn on <b>Developer mode</b>.</li><li>Click <b>Create</b>, name <code>MMTAI.APP</code>, paste the MCP URL, choose <b>OAuth</b>.</li><li>Sign in to MMTAI.APP → <b>Allow</b>.</li><li>In a chat, pick MMTAI.APP from the tools menu.</li></ol>
+    </div>
+    <div class="kbox"><h3>Claude Code</h3>
+      <p class="vi">Gõ trong terminal, rồi gõ <code>/mcp</code> để đăng nhập:</p><p class="en">Run in your terminal, then type <code>/mcp</code> to sign in:</p>
+      <div class="url"><code>claude mcp add --transport http mmtai https://idnfafxgrbabypfokgve.supabase.co/functions/v1/mcp</code><button class="cp" onclick="cp(this,'claude mcp add --transport http mmtai https://idnfafxgrbabypfokgve.supabase.co/functions/v1/mcp')"><span class="vi">Sao chép</span><span class="en">Copy</span></button></div>
+    </div>
+    <div class="kbox"><h3>Cursor · VS Code · app khác</h3>
+      <p class="vi">Thêm vào cấu hình MCP (<code>mcp.json</code>). App không hỗ trợ OAuth thì thêm header <code>Authorization: Bearer tsv_…</code> bằng khoá API lấy ở <a href="tai-khoan.html#account">Tài khoản</a>.</p>
+      <p class="en">Add to your MCP config (<code>mcp.json</code>). If the app has no OAuth, add the header <code>Authorization: Bearer tsv_…</code> with an API key from <a href="tai-khoan.html#account">Account</a>.</p>
+      <pre><code>{ "mcpServers": { "mmtai": { "url": "https://idnfafxgrbabypfokgve.supabase.co/functions/v1/mcp" } } }</code></pre>
+    </div>
+  </div>
+
+  <div class="kbox">
+    <h2>2. <span class="vi">Skill lồng tiếng kịch bản</span><span class="en">Voiceover skill</span></h2>
+    <p class="vi">Skill dạy AI làm đúng quy trình dân YouTube vẫn làm tay: chọn giọng hợp kênh, chia kịch bản dài đúng ranh giới câu, báo trước số ký tự, đọc từng đoạn ra MP3 đánh số, thêm nhạc nền và tiếng động.</p>
+    <p class="en">The skill teaches the AI the workflow YouTubers do by hand: pick a voice that fits the channel, split long scripts at sentence boundaries, quote the cost first, read each part into a numbered MP3, then add music and sound effects.</p>
+    <p><a href="https://github.com/tanseven102/mmtai-voice/tree/main/skills/mmtai-long-tieng" target="_blank" rel="noopener"><b><span class="vi">Xem skill trên GitHub</span><span class="en">View the skill on GitHub</span> →</b></a> · <a href="https://voice.mmtai.app/skills/mmtai-long-tieng.zip"><span class="vi">Tải file .zip</span><span class="en">Download .zip</span></a></p>
+    <ul class="vi"><li><b>Claude Code:</b> chép thư mục <code>mmtai-long-tieng</code> vào <code>~/.claude/skills/</code>.</li><li><b>claude.ai:</b> Cài đặt → Capabilities → Skills → tải lên file .zip (cần bật Code execution).</li></ul>
+    <ul class="en"><li><b>Claude Code:</b> copy the <code>mmtai-long-tieng</code> folder into <code>~/.claude/skills/</code>.</li><li><b>claude.ai:</b> Settings → Capabilities → Skills → upload the .zip (Code execution must be on).</li></ul>
+  </div>
+
+  <div class="kbox">
+    <h2>3. <span class="vi">AI được làm gì</span><span class="en">What the AI can do</span></h2>
+    <table class="tools"><tr><th>Tool</th><th></th><th><span class="vi">Việc</span><span class="en">What it does</span></th></tr>
+      <tr><td>list_voices</td><td><span class="tag r">đọc · read</span></td><td><span class="vi">Danh sách giọng (68 giọng có sẵn + kho Vip+)</span><span class="en">Voice list (68 built-in + Vip+ library)</span></td></tr>
+      <tr><td>list_my_voices</td><td><span class="tag r">đọc · read</span></td><td><span class="vi">Giọng nhân bản của bạn</span><span class="en">Your cloned voices</span></td></tr>
+      <tr><td>get_balance</td><td><span class="tag r">đọc · read</span></td><td><span class="vi">Số ký tự còn lại</span><span class="en">Characters left</span></td></tr>
+      <tr><td>get_task</td><td><span class="tag r">đọc · read</span></td><td><span class="vi">Lấy link tải nhạc / SFX khi xong</span><span class="en">Get the music / SFX download link</span></td></tr>
+      <tr><td>create_speech</td><td><span class="tag w">ghi · write</span></td><td><span class="vi">Đọc tối đa 5.000 chữ mỗi lần thành MP3 (trừ ký tự)</span><span class="en">Read up to 5,000 characters per call into MP3 (uses characters)</span></td></tr>
+      <tr><td>create_sfx</td><td><span class="tag w">ghi · write</span></td><td><span class="vi">Tạo tiếng động 1–30 giây (trừ ký tự)</span><span class="en">Create a 1–30 s sound effect (uses characters)</span></td></tr>
+      <tr><td>create_music</td><td><span class="tag w">ghi · write</span></td><td><span class="vi">Soạn nhạc nền 10 giây – 4 phút (trừ ký tự)</span><span class="en">Compose 10 s – 4 min background music (uses characters)</span></td></tr>
+    </table>
+    <p class="vi" style="margin-top:12px">AI <b>không</b> được nạp tiền, mua gói, xoá giọng hay xoá tài khoản. Link tải sống 24 giờ.</p>
+    <p class="en" style="margin-top:12px">The AI can <b>not</b> top up, buy packs, delete voices or delete your account. Download links last 24 hours.</p>
+  </div>
+</div>
+</div></div>
+<script>
+  function sbToggle(){ var a=document.querySelector(".app"); if(innerWidth<=900) a.classList.toggle("sb-open"); else a.classList.toggle("sb-off"); }
+  function cp(b,t){ navigator.clipboard.writeText(t).then(function(){ var o=b.innerHTML; b.textContent='✓'; setTimeout(function(){b.innerHTML=o;},1500); }); }
+  (function(){
+    var NAME={vi:'Tiếng Việt',en:'English',hi:'हिन्दी',ko:'한국어'};
+    function setLang(c){ if(!NAME[c]) c='vi'; document.documentElement.lang=c; try{localStorage.setItem('ts_lang',c);}catch(e){}
+      var cur=document.getElementById('langswCur'); if(cur) cur.textContent=NAME[c];
+      document.querySelectorAll('.langsw-item').forEach(function(x){ x.classList.toggle('on', x.dataset.lang===c); }); }
+    var sw=document.getElementById('langsw'), btn=document.getElementById('langswBtn');
+    btn.addEventListener('click',function(e){ e.stopPropagation(); sw.classList.toggle('open'); });
+    document.addEventListener('click',function(){ sw.classList.remove('open'); });
+    document.querySelectorAll('.langsw-item').forEach(function(x){ x.addEventListener('click',function(){ setLang(x.dataset.lang); sw.classList.remove('open'); }); });
+    var s='vi'; try{ s=localStorage.getItem('ts_lang')||'vi'; }catch(e){} setLang(s);
+  })();
+</script>
+</body>
+</html>

@@ -16,6 +16,7 @@
     'Tiếp thị liên kết': ['Affiliate', 'एफिलिएट', '제휴 프로그램'],
     'Điều khoản': ['Terms', 'शर्तें', '이용약관'],
     'Tài khoản': ['Account', 'अकाउंट', '계정'],
+    'Kết nối AI': ['AI connect', 'AI कनेक्ट', 'AI 연결'],
     'Đăng nhập': ['Log in', 'लॉग इन', '로그인'],
     'MỚI': ['NEW', 'नया', '신규'],
     'KHÁCH': ['GUEST', 'गेस्ट', '게스트'],

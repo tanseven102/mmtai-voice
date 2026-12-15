@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cho phép ứng dụng AI · MMTAI.APP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FAF9F6;--paper:#fff;--line:#E7EAEF;--ink:#0D1B33;--sub:#607490;--ac:#2563EB;--acs:#EEF3FF;--ok:#0F7B4F;--red:#B4231C}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55;padding:24px}
+  .card{width:100%;max-width:440px;background:var(--paper);border:1px solid var(--line);border-radius:24px;
+    box-shadow:0 24px 70px rgba(13,27,51,.08);padding:30px 30px 26px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-bottom:22px}
+  .mk{width:34px;height:34px;border-radius:50%;background:var(--ac);display:grid;place-items:center;color:#fff}
+  h1{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}
+  p{margin:0 0 14px;color:var(--sub)}
+  .app{display:flex;align-items:center;gap:12px;background:var(--acs);border-radius:16px;padding:12px 14px;margin:16px 0}
+  .app img{width:36px;height:36px;border-radius:9px;background:#fff;object-fit:contain}
+  .app b{display:block;font-size:15.5px}
+  .app small{color:var(--sub);word-break:break-all}
+  ul{margin:6px 0 16px;padding:0;list-style:none}
+  li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--line);font-size:14.5px}
+  li:last-child{border-bottom:0}
+  li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}
+  li.no::before{content:"✕";color:var(--red)}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 5px}
+  input{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;outline:none}
+  input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+  .row{display:flex;gap:10px;margin-top:18px}
+  button{flex:1;font:inherit;font-weight:700;padding:12px 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;background:#fff;color:var(--ink)}
+  button.go{background:var(--ac);border-color:var(--ac);color:#fff}
+  button:disabled{opacity:.55;cursor:default}
+  .msg{margin-top:12px;font-size:13.5px;color:var(--red);min-height:1em}
+  .who{font-size:13.5px;color:var(--sub);margin-top:14px}
+  .who a{color:var(--ac);cursor:pointer}
+  .hide{display:none}
+  .foot{margin-top:18px;font-size:12.5px;color:var(--sub);text-align:center}
+  .foot a{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>MMTAI.APP</div>
+
+  <div id="vLoad"><p>Đang tải…</p></div>
+
+  <div id="vLogin" class="hide">
+    <h1>Đăng nhập để kết nối</h1>
+    <p>Một ứng dụng AI muốn dùng tài khoản MMTAI.APP của bạn. Đăng nhập trước, sau đó bạn sẽ xem quyền và bấm Cho phép.</p>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+    <label for="pw">Mật khẩu</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="row"><button class="go" id="btnLogin">Đăng nhập</button></div>
+    <div class="msg" id="mLogin"></div>
+    <p class="who">Chưa có tài khoản? <a href="tai-khoan.html" target="_blank">Đăng ký tại đây</a>, rồi quay lại trang này.</p>
+  </div>
+
+  <div id="vAsk" class="hide">
+    <h1>Cho phép ứng dụng AI dùng MMTAI.APP?</h1>
+    <div class="app"><img id="cLogo" alt="" class="hide"><div><b id="cName">Ứng dụng AI</b><small id="cUri"></small></div></div>
+    <p style="margin-bottom:4px">Ứng dụng này sẽ được:</p>
+    <ul>
+      <li>Xem danh sách giọng, giọng nhân bản và số ký tự còn lại của bạn</li>
+      <li>Tạo giọng đọc, nhạc nền, hiệu ứng âm thanh — <b>trừ ký tự trong tài khoản của bạn</b></li>
+      <li class="no">Không được nạp tiền, mua gói, xoá giọng hay xoá tài khoản</li>
+    </ul>
+    <p style="font-size:13px">Bạn có thể ngắt kết nối bất cứ lúc nào trong ứng dụng AI. Cổng MCP dành cho tài khoản gói Pro.</p>
+    <div class="row"><button id="btnDeny">Từ chối</button><button class="go" id="btnOk">Cho phép</button></div>
+    <div class="msg" id="mAsk"></div>
+    <p class="who">Đang đăng nhập: <b id="uEmail"></b> · <a id="btnOut">Đổi tài khoản</a></p>
+  </div>
+
+  <div id="vErr" class="hide"><h1>Không mở được yêu cầu</h1><p id="eTxt"></p><p><a href="ket-noi-ai.html">Xem hướng dẫn kết nối AI</a></p></div>
+
+  <div class="foot"><a href="ket-noi-ai.html">Hướng dẫn kết nối AI</a> · <a href="dieu-khoan.html">Điều khoản</a></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://idnfafxgrbabypfokgve.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_Subrht5w8KLv8WC95UbriQ_XlO8QNYW";
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const $ = (id) => document.getElementById(id);
+  const AID = new URLSearchParams(location.search).get('authorization_id');
+  function show(v){ ['vLoad','vLogin','vAsk','vErr'].forEach(x => $(x).classList.toggle('hide', x !== v)); }
+  function fail(t){ $('eTxt').textContent = t; show('vErr'); }
+  const go = (u) => { if (u) location.href = u; };
+
+  async function start(){
+    if (!AID) return fail('Thiếu mã yêu cầu (authorization_id). Hãy bắt đầu lại từ ứng dụng AI của bạn.');
+    const { data: s } = await sb.auth.getSession();
+    if (!s.session) return show('vLogin');
+    $('uEmail').textContent = s.session.user.email || '';
+    const { data, error } = await sb.auth.oauth.getAuthorizationDetails(AID);
+    if (error) return fail('Yêu cầu không hợp lệ hoặc đã hết hạn. Hãy kết nối lại từ ứng dụng AI. (' + error.message + ')');
+    if (data && data.redirect_url && !data.client) return go(data.redirect_url);   // đã cho phép trước đó
+    const c = (data && data.client) || {};
+    $('cName').textContent = c.name || c.client_name || 'Ứng dụng AI';
+    $('cUri').textContent = c.uri || data.redirect_uri || '';
+    if (c.logo_uri) { $('cLogo').src = c.logo_uri; $('cLogo').classList.remove('hide'); }
+    show('vAsk');
+  }
+
+  $('btnLogin').onclick = async () => {
+    $('btnLogin').disabled = true; $('mLogin').textContent = '';
+    const { error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+    $('btnLogin').disabled = false;
+    if (error) { $('mLogin').textContent = 'Sai email hoặc mật khẩu.'; return; }
+    show('vLoad'); start();
+  };
+  $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnLogin').click(); });
+  $('btnOut').onclick = async () => { await sb.auth.signOut(); show('vLogin'); };
+  async function decide(ok){
+    $('btnOk').disabled = $('btnDeny').disabled = true; $('mAsk').textContent = '';
+    const { data, error } = ok ? await sb.auth.oauth.approveAuthorization(AID) : await sb.auth.oauth.denyAuthorization(AID);
+    if (error) { $('btnOk').disabled = $('btnDeny').disabled = false; $('mAsk').textContent = error.message; return; }
+    go(data && (data.redirect_url || data.redirect_to));
+  }
+  $('btnOk').onclick = () => decide(true);
+  $('btnDeny').onclick = () => decide(false);
+  start();
+</script>
+</body>
+</html>
