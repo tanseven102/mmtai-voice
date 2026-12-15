@@ -220,3 +220,27 @@ nav.sb-nav{background:transparent!important;border:0!important;position:static!i
 .mainc li::before{position:absolute;left:2px;top:0}
 .sb-brand b{color:#fff!important}
 .badge12 .lbl,.badge12 .rows,.badge12 .rows span{color:#D6E0F5!important}
+
+/* ===== Khung CHỌN GIỌNG theo màu trang bán hàng (anh Tân 15/12/2026) ===== */
+.voice-modal{background:#fff!important}
+.voice-modal .nap-x,.voice-modal .vm-x{color:var(--t-sub)!important}
+.vp-chip.on,.vsrc.on{background:var(--t-acc)!important;border-color:var(--t-acc)!important;color:#fff!important}
+.vp-chip:not(.on):not(.vipplus):hover{border-color:var(--t-acc)!important;color:var(--t-acc)!important}
+.vp-chip.vipplus.on{background:linear-gradient(110deg,#ffd44d,#ffb300 40%,#fff3b0 50%,#ffb300 60%,#ffd44d)!important;background-size:220% 100%!important;color:#3a2600!important;box-shadow:0 0 0 2px var(--t-acc),0 0 16px rgba(37,99,235,.35)!important}
+.vgrp-h{background:var(--t-ink)!important;border-radius:14px!important}
+#voiceModalGrid.th-el{background:#FAF9F6!important}
+.el-card{background:#fff!important;border-color:var(--t-bd)!important}
+.el-card:hover{border-color:#C9D6F2!important}
+.el-card.on{border-color:var(--t-acc)!important;box-shadow:0 0 0 3px var(--t-acc-soft)!important}
+.el-use{background:var(--t-acc)!important;color:#fff!important}
+.el-use:hover{background:var(--t-acc2,#1D4ED8)!important}
+.el-card.on .el-use{background:var(--t-ok)!important}
+.el-tags span{background:var(--t-acc-soft)!important;border-color:#D6E2FB!important;color:#3B5A8C!important}
+.el-card .vc-fav{border-color:var(--t-bd)!important}
+.el-id{color:var(--t-sub)!important}
+#voiceModalGrid.th-vbee{background:var(--t-ink)!important}
+.vb-card{background:linear-gradient(135deg,#1B3260,#0F2244)!important;border-color:#2C4A80!important}
+.vb-card.on{border-color:#60A5FA!important;box-shadow:0 0 0 2px rgba(96,165,250,.35)!important}
+.vb-ava{background:linear-gradient(135deg,#93C5FD,#2563EB)!important;color:#fff!important}
+.vb-play,.vb-use{background:var(--t-acc)!important;color:#fff!important}
+.vb-tx small,.vb-ds{color:#A9BCDB!important}
