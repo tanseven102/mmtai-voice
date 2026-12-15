@@ -192,8 +192,11 @@
       <ol class="en"><li>Open <b>Settings → Apps &amp; Connectors</b> and turn on <b>Developer mode</b>.</li><li>Click <b>Create</b>, name <code>MMTAI.APP</code>, paste the MCP URL, choose <b>OAuth</b>.</li><li>Sign in to MMTAI.APP → <b>Allow</b>.</li><li>In a chat, pick MMTAI.APP from the tools menu.</li></ol>
     </div>
     <div class="kbox"><h3>Claude Code</h3>
-      <p class="vi">Gõ trong terminal, rồi gõ <code>/mcp</code> để đăng nhập:</p><p class="en">Run in your terminal, then type <code>/mcp</code> to sign in:</p>
-      <div class="url"><code>claude mcp add --transport http mmtai https://idnfafxgrbabypfokgve.supabase.co/functions/v1/mcp</code><button class="cp" onclick="cp(this,'claude mcp add --transport http mmtai https://idnfafxgrbabypfokgve.supabase.co/functions/v1/mcp')"><span class="vi">Sao chép</span><span class="en">Copy</span></button></div>
+      <p class="vi">Cài plugin (cổng MCP + skill lồng tiếng) bằng 2 lệnh, rồi gõ <code>/mcp</code> để đăng nhập:</p><p class="en">Install the plugin (MCP + voiceover skill) with 2 commands, then type <code>/mcp</code> to sign in:</p>
+      <pre><code>/plugin marketplace add tanseven102/mmtai-plugins
+/plugin install mmtai@mmtai</code></pre>
+      <p class="vi" style="font-size:13px">Hoặc chỉ thêm MCP:</p><p class="en" style="font-size:13px">Or add only the MCP server:</p>
+      <div class="url"><code>claude mcp add --transport http mmtai-voice https://idnfafxgrbabypfokgve.supabase.co/functions/v1/mcp</code><button class="cp" onclick="cp(this,'claude mcp add --transport http mmtai-voice https://idnfafxgrbabypfokgve.supabase.co/functions/v1/mcp')"><span class="vi">Sao chép</span><span class="en">Copy</span></button></div>
     </div>
     <div class="kbox"><h3>Cursor · VS Code · app khác</h3>
       <p class="vi">Thêm vào cấu hình MCP (<code>mcp.json</code>). App không hỗ trợ OAuth thì thêm header <code>Authorization: Bearer tsv_…</code> bằng khoá API lấy ở <a href="tai-khoan.html#account">Tài khoản</a>.</p>
@@ -222,8 +225,8 @@
       <tr><td>create_sfx</td><td><span class="tag w">ghi · write</span></td><td><span class="vi">Tạo tiếng động 1–30 giây (trừ ký tự)</span><span class="en">Create a 1–30 s sound effect (uses characters)</span></td></tr>
       <tr><td>create_music</td><td><span class="tag w">ghi · write</span></td><td><span class="vi">Soạn nhạc nền 10 giây – 4 phút (trừ ký tự)</span><span class="en">Compose 10 s – 4 min background music (uses characters)</span></td></tr>
     </table>
-    <p class="vi" style="margin-top:12px">AI <b>không</b> được nạp tiền, mua gói, xoá giọng hay xoá tài khoản. Link tải sống 24 giờ.</p>
-    <p class="en" style="margin-top:12px">The AI can <b>not</b> top up, buy packs, delete voices or delete your account. Download links last 24 hours.</p>
+    <p class="vi" style="margin-top:12px">AI <b>không</b> được nạp tiền, mua gói, xoá giọng hay xoá tài khoản. Link tải sống 24 giờ. <a href="rieng-tu.html">Chính sách quyền riêng tư</a>.</p>
+    <p class="en" style="margin-top:12px">The AI can <b>not</b> top up, buy packs, delete voices or delete your account. Download links last 24 hours. <a href="rieng-tu.html">Privacy policy</a>.</p>
   </div>
 </div>
 </div></div>
