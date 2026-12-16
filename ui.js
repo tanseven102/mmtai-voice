@@ -12,6 +12,7 @@
     'Tạo hàng loạt': ['Batch create', 'बैच में बनाएँ', '일괄 생성'],
     'Âm nhạc': ['Music', 'संगीत', '음악'],
     'Hiệu ứng âm thanh': ['Sound effects', 'साउंड इफ़ेक्ट', '효과음'],
+    'Tạo ảnh': ['Image generator', 'इमेज बनाएं', '이미지 생성'],
     'Bảng giá': ['Pricing', 'कीमतें', '요금제'],
     'Tiếp thị liên kết': ['Affiliate', 'एफिलिएट', '제휴 프로그램'],
     'Điều khoản': ['Terms', 'शर्तें', '이용약관'],
@@ -97,6 +98,9 @@
     'Hiệu ứng âm thanh MỚI': ['Sound effects <span class="sb-new">NEW</span>'],
     'Tiếng cửa kẽo kẹt, sấm, bước chân, whoosh chuyển cảnh… tạo đúng tiếng bạn cần trong vài giây.': ['Creaking doors, thunder, footsteps, whoosh transitions… create exactly the sound you need in seconds.'],
     'Thử tạo SFX →': ['Try making SFX →'],
+    'Tạo ảnh AI MỚI': ['AI images <span class="sb-new">NEW</span>'],
+    'Gõ mô tả là ra ảnh minh hoạ, ảnh bìa cho video: 2 mức Tốc Độ và Ảnh VIP, 12 tỷ lệ khung, nét tới 4K, thêm ảnh tham chiếu để giữ nhân vật.': ['Describe it and get illustrations and thumbnails for your videos: Speed and VIP quality, 12 aspect ratios, up to 4K, plus reference images to keep your characters consistent.'],
+    'Thử tạo ảnh →': ['Try making images →'],
 
     // ---- API: SFX / nhạc / task
     '4. Tạo hiệu ứng âm thanh — POST /sfx': ['4. Create a sound effect — <code>POST /sfx</code>'],
